@@ -314,7 +314,7 @@ export const projects: Project[] = [
     ],
     stack: ["React", "TypeScript", "HeroUI", "TanStack Query", "Recharts"],
     image: "/projects/enlace-group.jpg",
-    link:"https://storied-pithivier-89e8f9.netlify.app"
+    link:"hhttps://group-lending.netlify.app/"
   },
   {
     id: "guestika",
