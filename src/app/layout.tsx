@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Syne, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { site, siteUrl } from "@/data/site";
 
 const syne = Syne({
   subsets: ["latin"],
@@ -16,77 +17,60 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://fixit.name.ng";
+const title = `${site.name} | ${site.title} (React, Next.js, Node.js)`;
+const description =
+  "John Adeoye is a full-stack developer in Lagos, Nigeria with 3+ years building React, Next.js and Node.js products for fintech, nonprofit and enterprise teams. Open to frontend, backend and full-stack roles, remote or hybrid.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL(siteUrl),
   title: {
-    default:
-      "John Adeoye | Frontend Developer & React Engineer — Lagos, Nigeria",
-    template: "%s | John Adeoye",
+    default: title,
+    template: `%s | ${site.name}`,
   },
-  description:
-    "John Adeoye (Fixit) — Frontend Developer & Node.js engineer in Lagos, Nigeria. 3+ years building enterprise systems with React, TypeScript, Next.js. Available for full-time and remote roles.",
+  description,
   keywords: [
     "John Adeoye",
     "Adeoye John",
-    "Fixit",
     "John Fixit",
-    "frontend developer",
-    "Frontend Engineer",
-    "developer",
-    "React developer",
+    "full-stack developer",
+    "frontend engineer",
+    "backend developer",
     "Node.js developer",
-    "Node JS developer",
-    "TypeScript developer",
+    "React developer",
     "Next.js developer",
-    "Full-Stack Developer",
-    "web developer",
+    "TypeScript developer",
     "Lagos Nigeria developer",
-    "remote frontend developer",
-    "React",
-    "TypeScript",
-    "Next.js",
-    "Node.js",
-    "portfolio",
-    "software engineer",
+    "remote developer",
   ],
-  authors: [{ name: "John Adeoye", url: SITE_URL }],
-  creator: "John Adeoye",
+  authors: [{ name: site.name, url: siteUrl }],
+  creator: site.name,
   openGraph: {
-    type: "website",
-    url: SITE_URL,
-    siteName: "John Adeoye — Frontend Developer",
-    title: "John Adeoye | Frontend Developer & React Engineer — Lagos, Nigeria",
-    description:
-      "Frontend Developer with 3+ years building enterprise systems. React, TypeScript, Node.js. Open to full-time and remote roles.",
+    type: "profile",
+    url: siteUrl,
+    siteName: `${site.name}, ${site.title}`,
+    title,
+    description,
     locale: "en_US",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "John Adeoye — Frontend Developer",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "John Adeoye | Frontend Developer & React Engineer",
-    description:
-      "Frontend Developer · React, TypeScript, Node.js · Lagos, Nigeria. Available for work.",
+    title,
+    description,
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: "index, follow",
-  },
-  alternates: {
-    canonical: SITE_URL,
-  },
+  robots: { index: true, follow: true },
+  alternates: { canonical: "/" },
   category: "technology",
-  classification: "Portfolio — Frontend Developer",
 };
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0A0A0F" },
+    { media: "(prefers-color-scheme: light)", color: "#F5F5F8" },
+  ],
+};
+
+// Runs before paint so the saved or system theme is applied without a flash.
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;var c=d?'dark':'light';document.documentElement.classList.add(c);document.documentElement.style.colorScheme=c;}catch(e){document.documentElement.classList.add('dark');}})();`;
 
 export default function RootLayout({
   children,
@@ -94,20 +78,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `(function(){var t=localStorage.getItem('theme');var p=window.matchMedia('(prefers-color-scheme: dark)').matches;var d=!(t==='light'||(t!=='dark'&&!p));document.documentElement.classList.add(d?'dark':'light');})();`,
-        }}
-      />
-      <body
-        className={`${syne.variable} ${dmSans.variable} bg-background-light dark:bg-background text-slate-900 dark:text-text-primary selection:bg-accent selection:text-white min-h-screen`}
-      >
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${syne.variable} ${dmSans.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="min-h-screen overflow-x-hidden bg-background-light text-slate-900 dark:bg-background dark:text-text-primary">
         <JsonLd />
-        <ThemeProvider>
-          <div className="fixed inset-0 grid-pattern pointer-events-none z-0" />
-          <div className="relative z-10">{children}</div>
-        </ThemeProvider>
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

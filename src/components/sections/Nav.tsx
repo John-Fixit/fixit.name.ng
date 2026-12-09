@@ -1,140 +1,208 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
-import { site, navLinks } from "@/data/site";
-import { Button } from "@/components/ui/Button";
-import { OpenToWorkBadge } from "@/components/ui/OpenToWorkBadge";
 import {
-  TerminalIcon,
-  MenuIcon,
-  CloseIcon,
-  SunIcon,
-  MoonIcon,
-} from "@/components/ui/Icons";
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useSpring,
+} from "framer-motion";
+import { navLinks, site, socialLinks } from "@/data/site";
 import { useTheme } from "@/components/providers/ThemeProvider";
+import { useActiveSection } from "@/hooks/useActiveSection";
+import { CvButton } from "@/components/ui/CvButton";
+import {
+  CloseIcon,
+  MenuIcon,
+  MoonIcon,
+  SunIcon,
+  socialIcons,
+} from "@/components/ui/Icons";
+
+const sectionIds = navLinks.map((link) => link.href.slice(1));
 
 export function Nav() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { theme, toggleTheme } = useTheme();
+  const active = useActiveSection(sectionIds);
+  const { scrollY, scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
+
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
+
+  useEffect(() => {
+    if (!open) return;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  const themeLabel =
+    theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
 
   return (
-    <nav className="sticky top-0 z-50 glass border-b border-accent/10 dark:border-accent/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-0 h-16 md:h-20 flex items-center justify-between">
-        <Link
-          href="#"
-          className="flex items-center gap-2 font-display font-bold tracking-tight text-slate-900 dark:text-text-primary text-lg md:text-xl"
-          onClick={() => setOpen(false)}
+    <>
+      <motion.div
+        aria-hidden
+        style={{ scaleX: progress }}
+        className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-accent"
+      />
+
+      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+        <nav
+          aria-label="Main"
+          className={`mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full pl-2 pr-2 transition-[background-color,box-shadow,border-color] duration-500 sm:h-16 sm:pl-3 ${
+            scrolled || open
+              ? "glass"
+              : "border border-transparent bg-transparent"
+          }`}
         >
-          {/* <span className="size-8 md:size-9 bg-accent rounded-lg flex items-center justify-center text-white">
-            <TerminalIcon className="size-4 md:size-5" />
-          </span> */}
-          <Image src="/logo.png" alt={site.name} width={50} height={50} />
-          <span className="hidden md:block">{site.name}</span>
-        </Link>
+          <a
+            href="#top"
+            onClick={() => setOpen(false)}
+            className="flex items-center gap-2.5 rounded-full pr-3 font-display font-bold tracking-tight text-slate-900 dark:text-text-primary"
+          >
+            <Image
+              src="/logo.png"
+              alt=""
+              width={40}
+              height={40}
+              priority
+              className="size-9 rounded-full object-contain sm:size-10"
+            />
+            <span className="leading-none">
+              <span className="block text-[15px]">{site.name}</span>
+              <span className="mt-0.5 hidden text-[11px] font-medium text-slate-500 sm:block dark:text-text-muted">
+                {site.title}
+              </span>
+            </span>
+          </a>
 
-        <div className="hidden md:flex items-center gap-4 lg:gap-6">
-          <OpenToWorkBadge variant="badge" className="shrink-0" />
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-slate-600 dark:text-text-muted hover:text-accent dark:hover:text-accent transition-colors"
+          <ul className="hidden items-center gap-1 lg:flex">
+            {navLinks.map((link) => {
+              const isActive = active === link.href.slice(1);
+              return (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    aria-current={isActive ? "true" : undefined}
+                    className={`relative isolate block rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                      isActive
+                        ? "text-slate-900 dark:text-white"
+                        : "text-slate-600 hover:text-slate-900 dark:text-text-muted dark:hover:text-white"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-pill"
+                        className="absolute inset-0 -z-10 rounded-full bg-slate-900/[0.06] dark:bg-white/[0.08]"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      />
+                    )}
+                    {link.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={themeLabel}
+              title={themeLabel}
+              className="grid size-10 place-items-center rounded-full text-slate-600 transition-colors hover:bg-slate-900/5 hover:text-accent dark:text-text-muted dark:hover:bg-white/5"
             >
-              {link.label}
-            </Link>
-          ))}
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="p-2 rounded-lg text-slate-600 dark:text-text-muted hover:text-accent hover:bg-white/5 dark:hover:bg-white/5 transition-colors"
-            aria-label={
-              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-            }
-          >
-            {theme === "dark" ? (
-              <SunIcon className="size-5" />
-            ) : (
-              <MoonIcon className="size-5" />
-            )}
-          </button>
-          <Button asChild>
-            <a href={site.cvUrl} download>
-              Download CV
-            </a>
-          </Button>
-        </div>
-
-        <div className="flex items-center gap-2 md:hidden">
-          <OpenToWorkBadge
-            variant="badge"
-            className="shrink-0 max-w-[140px] truncate"
-          />
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="p-2 rounded-lg text-slate-600 dark:text-text-muted"
-            aria-label="Toggle theme"
-          >
-            {theme === "dark" ? (
-              <SunIcon className="size-5" />
-            ) : (
-              <MoonIcon className="size-5" />
-            )}
-          </button>
-          <button
-            type="button"
-            onClick={() => setOpen((o) => !o)}
-            className="p-2 rounded-lg text-slate-700 dark:text-text-primary"
-            aria-label="Toggle menu"
-          >
-            {open ? (
-              <CloseIcon className="size-6" />
-            ) : (
-              <MenuIcon className="size-6" />
-            )}
-          </button>
-        </div>
-      </div>
+              {theme === "dark" ? (
+                <SunIcon className="size-[18px]" />
+              ) : (
+                <MoonIcon className="size-[18px]" />
+              )}
+            </button>
+            <CvButton size="sm" className="hidden sm:inline-flex" />
+            <button
+              type="button"
+              onClick={() => setOpen((o) => !o)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? "Close menu" : "Open menu"}
+              className="grid size-10 place-items-center rounded-full text-slate-800 transition-colors hover:bg-slate-900/5 lg:hidden dark:text-text-primary dark:hover:bg-white/5"
+            >
+              {open ? <CloseIcon className="size-5" /> : <MenuIcon className="size-5" />}
+            </button>
+          </div>
+        </nav>
+      </header>
 
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden overflow-hidden border-t border-white/5 dark:border-white/5"
+            id="mobile-menu"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-40 flex flex-col bg-background-light/95 px-6 pb-8 pt-28 backdrop-blur-2xl lg:hidden dark:bg-background/95"
           >
-            <div className="px-4 py-4 flex flex-col gap-2 bg-background-light/95 dark:bg-background/95 backdrop-blur-xl">
-              <div className="pb-2 border-b border-slate-200 dark:border-white/10">
-                <OpenToWorkBadge variant="badge" />
-              </div>
-              {navLinks.map((link) => (
-                <Link
+            <motion.ul
+              initial="hidden"
+              animate="visible"
+              variants={{ visible: { transition: { staggerChildren: 0.05 } } }}
+              className="flex flex-col"
+            >
+              {navLinks.map((link, i) => (
+                <motion.li
                   key={link.href}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="py-3 text-sm font-medium text-slate-700 dark:text-text-primary hover:text-accent"
+                  variants={{
+                    hidden: { opacity: 0, y: 24 },
+                    visible: { opacity: 1, y: 0 },
+                  }}
+                  className="border-b border-slate-900/10 dark:border-white/10"
                 >
-                  {link.label}
-                </Link>
+                  <a
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    className="flex items-baseline justify-between py-4 font-display text-4xl font-bold tracking-tight text-slate-900 dark:text-text-primary"
+                  >
+                    {link.label}
+                    <span className="font-body text-xs font-semibold tabular-nums text-slate-400 dark:text-text-muted">
+                      0{i + 1}
+                    </span>
+                  </a>
+                </motion.li>
               ))}
-              <a
-                href={site.cvUrl}
-                download
-                onClick={() => setOpen(false)}
-                className="mt-2"
-              >
-                <Button variant="primary" size="md" className="w-full">
-                  Download CV
-                </Button>
-              </a>
+            </motion.ul>
+            <div className="mt-auto space-y-5">
+              <CvButton size="lg" className="w-full" />
+              <div className="flex gap-3">
+                {socialLinks.map((social) => {
+                  const Icon = socialIcons[social.icon];
+                  return (
+                    <a
+                      key={social.name}
+                      href={social.href}
+                      target={social.icon === "mail" ? undefined : "_blank"}
+                      rel="noopener noreferrer"
+                      aria-label={social.name}
+                      className="glass grid size-12 place-items-center rounded-full text-slate-700 dark:text-text-primary"
+                    >
+                      <Icon className="size-5" />
+                    </a>
+                  );
+                })}
+              </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </>
   );
 }

@@ -2,108 +2,91 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Glassmorphism - dark */
-.glass {
-  @apply bg-white/[0.03] dark:bg-white/[0.03] backdrop-blur-xl border border-white/5 dark:border-white/5;
-}
-/* Glassmorphism - light mode override */
-.light .glass,
-html:not(.dark) .glass {
-  background: rgba(255, 255, 255, 0.7);
-  border-color: rgba(108, 99, 255, 0.1);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply font-body antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent text-white;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-background-light dark:ring-offset-background;
+  }
 }
 
-/* Grid pattern background */
+@layer components {
+  /* Glass surface used by cards, nav and panels */
+  .glass {
+    @apply border border-slate-900/[0.06] bg-white/70 shadow-card-light backdrop-blur-xl dark:border-white/[0.06] dark:bg-white/[0.03] dark:shadow-card;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-body text-xs font-bold uppercase tracking-[0.2em] text-accent;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-full border border-slate-900/[0.08] bg-slate-900/[0.03] px-2.5 py-1 text-[11px] font-semibold text-slate-600 dark:border-white/[0.08] dark:bg-white/[0.04] dark:text-text-muted;
+  }
+
+  /* Hero entrance: CSS only so it runs before hydration and doesn't delay LCP */
+  .hero-rise {
+    @apply animate-rise;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .mask-fade-x {
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  }
+
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  }
+}
+
+/* Dotted backdrop */
 .grid-pattern {
   background-image: radial-gradient(
-    circle at 2px 2px,
-    rgba(108, 99, 255, 0.05) 1px,
+    circle at 1px 1px,
+    rgba(108, 99, 255, 0.12) 1px,
     transparent 0
   );
-  background-size: 40px 40px;
-}
-.light .grid-pattern,
-html:not(.dark) .grid-pattern {
-  background-image: radial-gradient(
-    circle at 2px 2px,
-    rgba(108, 99, 255, 0.08) 1px,
-    transparent 0
-  );
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse at top, #000 20%, transparent 70%);
 }
 
-/* Marquee */
-.marquee {
-  display: flex;
-  overflow: hidden;
-  user-select: none;
-  gap: 2rem;
-}
-.marquee-content {
-  flex-shrink: 0;
-  display: flex;
-  justify-content: space-around;
-  min-width: 100%;
-  gap: 2rem;
-}
-
-@keyframes cursor-blink {
-  0%, 50% { opacity: 1; }
-  51%, 100% { opacity: 0; }
-}
-
-.animate-cursor-blink {
-  animation: cursor-blink 1s step-end infinite;
-}
-
-@keyframes marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-100%);
-  }
-}
-
-.animate-marquee {
-  animation: marquee 30s linear infinite;
-}
-
-.animate-marquee:hover {
+.marquee-track:hover {
   animation-play-state: paused;
 }
 
-/* Smooth scroll */
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
 }
 
-/* Selection */
-::selection {
-  @apply bg-accent text-white;
-}
-
-body {
-  @apply font-body antialiased;
-}
-
-/* Resume print styles */
 @media print {
   .no-print,
-  nav,
-  .resume-view a[href="/"] {
+  nav {
     display: none !important;
-  }
-  .resume-view {
-    max-width: 100%;
-    padding: 0;
-  }
-  body {
-    background: white;
-    color: #111;
-  }
-  .resume-view a[href^="mailto:"],
-  .resume-view a[href^="http"] {
-    color: #6C63FF;
   }
 }

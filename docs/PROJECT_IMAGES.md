@@ -1,29 +1,26 @@
-# Project screenshots for the portfolio
+# Project screenshots
 
-Use this as a quick reference when adding images to projects in `src/data/site.ts`.
+Projects live in `src/data/site.ts` (`projects`). Each one can show either a screenshot (`image`) or a built-in illustration (`illustration: "schema" | "pass"`) when there is nothing public to show.
 
-## What to capture
+## Adding a screenshot
 
-- **Best option:** Landing page **hero section** (first screen users see). Clear, recognizable, and usually brand-aligned.
-- **Alternative:** Main app screen (e.g. dashboard, primary flow) if the product is behind login and you can share a sanitized screenshot.
-- **Avoid:** Cluttered admin panels or empty states unless they’re the main focus of the project.
+1. Capture the live site's first screen at **1440×900** (desktop, no cookie banner).
+2. Export as **JPEG, quality ~80, max 1600px wide**. On macOS:
+   ```bash
+   sips -s format jpeg -s formatOptions 82 --resampleWidth 1440 shot.png --out public/projects/<id>.jpg
+   ```
+   Aim for under 300 KB. `next/image` serves AVIF/WebP and resized copies automatically.
+3. Set `image: "/projects/<id>.jpg"` on the project.
 
-## Specs
+Screenshots are shown with `object-top`, so the top of the page is always visible.
 
-- **Aspect ratio:** 16:9 or 4:3.
-- **Width:** 800–1200px is enough for the cards; the layout scales.
-- **Format:** PNG or WebP. Keep file size reasonable (e.g. &lt; 500KB) for fast loading.
+## Featured vs. grid
 
-## Where to host
+- `featured: true` shows the project as a large alternating row (keep this to 3–5 projects).
+- Everything else appears in the "More projects" grid.
+- `kind` (`"fullstack"` or `"frontend"`) drives the filter tabs.
 
-- Put images in `/public/projects/` (e.g. `public/projects/vouch.png`) and set `image: "/projects/vouch.png"` in `site.ts`, or
-- Use a CDN (Vercel Blob, Cloudinary, etc.) and set `image` to the full URL.
+## Links
 
-## Vouch (repo in someone else’s account)
-
-You can still add the project:
-
-- **Demo:** Set `link` to the live app URL when you have it.
-- **GitHub:** Either leave `repo` empty, or set it to the collaborator’s repo URL and mention in the description that you led frontend (repo in collaborator’s account). Both are fine; recruiters care more about the demo and your role.
-
-Once `link` and/or `repo` are set in `site.ts`, the **Demo** and **GitHub** buttons on the card will show and link correctly.
+- `link`: live site (shows "Visit live site").
+- `repo`: public GitHub repository (shows a GitHub/"Source" button). Only add repos you're allowed to share.

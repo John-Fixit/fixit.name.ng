@@ -1,28 +1,34 @@
-"use client";
-
-import Link from "next/link";
-import { footerLinks } from "@/data/site";
+import { site, socialLinks } from "@/data/site";
+import { ArrowUpIcon } from "@/components/ui/Icons";
 
 export function Footer() {
   return (
-    <footer className="py-10 md:py-12 border-t border-slate-200 dark:border-white/5">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center gap-4 md:gap-6">
-        <p className="text-sm text-slate-500 dark:text-text-muted text-center md:text-left">
-          © {new Date().getFullYear()}{" "}
-          John Adeoye (Adeoye John · Fixit).
-          Frontend Developer, Lagos, Nigeria. All rights reserved. Built with
-          Next.js & Tailwind CSS.
+    <footer className="border-t border-slate-900/[0.07] px-4 py-10 sm:px-6 dark:border-white/[0.06]">
+      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 text-sm text-slate-500 md:flex-row md:items-center dark:text-text-muted">
+        <p>
+          © {new Date().getFullYear()} {site.name} · {site.title},{" "}
+          {site.location}
         </p>
-        <div className="flex items-center gap-6 md:gap-8">
-          {footerLinks.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-text-muted hover:text-accent transition-colors"
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          {socialLinks.map((social) => (
+            <a
+              key={social.name}
+              href={social.href}
+              {...(social.icon !== "mail"
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
+              className="font-medium transition-colors hover:text-accent"
             >
-              {link.label}
-            </Link>
+              {social.name}
+            </a>
           ))}
+          <a
+            href="#top"
+            className="inline-flex items-center gap-1.5 font-medium text-slate-900 transition-colors hover:text-accent dark:text-text-primary"
+          >
+            Back to top
+            <ArrowUpIcon className="size-4" />
+          </a>
         </div>
       </div>
     </footer>

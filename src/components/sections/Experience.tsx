@@ -1,81 +1,92 @@
-"use client";
-
-import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { GlassCard } from "@/components/ui/GlassCard";
 import { experience } from "@/data/site";
-import { WorkIcon, HistoryIcon } from "@/components/ui/Icons";
-import { CaseStudy } from "@/components/sections/CaseStudy";
-
-const icons: Record<string, React.ComponentType<{ className?: string }>> = {
-  work: WorkIcon,
-  history: HistoryIcon,
-};
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { CvButton } from "@/components/ui/CvButton";
+import { MapPinIcon } from "@/components/ui/Icons";
 
 export function Experience() {
   return (
     <section
       id="experience"
-      className="py-16 md:py-24 px-4 sm:px-6"
+      aria-labelledby="experience-heading"
+      className="px-4 py-24 sm:px-6 md:py-32"
     >
-      <div className="max-w-4xl mx-auto space-y-12 md:space-y-16">
-        <ScrollReveal className="text-center space-y-4">
-          <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-text-primary">
-            Professional Journey
-          </h2>
-          <p className="text-slate-600 dark:text-text-muted">
-            Leading engineering teams and building high-impact products.
-          </p>
-        </ScrollReveal>
-
-        <div className="relative space-y-8 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-accent/50 before:to-transparent">
-          {experience.map((entry, i) => {
-            const Icon = icons[entry.icon] ?? WorkIcon;
-            return (
-              <ScrollReveal
-                key={entry.id}
-                className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group"
-              >
-                <div className="flex items-center justify-center w-10 h-10 rounded-full border border-accent bg-background dark:bg-background text-accent absolute left-0 md:left-1/2 md:-translate-x-1/2 z-10 glass group-hover:scale-110 transition-transform">
-                  <Icon className="size-5" />
-                </div>
-                <div className="w-[calc(100%-4rem)] md:w-[45%] ml-12 md:ml-0">
-                  <GlassCard className="p-6 rounded-2xl border-white/10 group-hover:border-accent/30 transition-all">
-                    <div className="flex items-center justify-between mb-1 flex-wrap gap-2">
-                      <div className="font-bold text-lg text-slate-900 dark:text-text-primary">
-                        {entry.company}
-                      </div>
-                      <time
-                        className={`text-xs font-bold px-2 py-1 rounded-full uppercase ${
-                          entry.isPresent
-                            ? "text-accent bg-accent/10"
-                            : "text-slate-500 dark:text-text-muted bg-white/5 dark:bg-white/5"
-                        }`}
-                      >
-                        {entry.period}
-                      </time>
-                    </div>
-                    <div className="text-accent font-medium mb-3">{entry.role}</div>
-                    <p className="text-slate-600 dark:text-text-muted text-sm leading-relaxed mb-4">
-                      {entry.description}
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {entry.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 border border-white/5 text-slate-600 dark:text-text-muted"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </GlassCard>
-                </div>
+      <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-5">
+          <div className="lg:sticky lg:top-32">
+            <SectionHeading
+              index="04"
+              id="experience-heading"
+              eyebrow="Experience"
+              title="Where I've been building."
+              highlight={["building"]}
+              description="Three years inside enterprise and product teams, and a freelance practice shipping full-stack systems for clients."
+            >
+              <ScrollReveal delay={0.2}>
+                <CvButton variant="glass" />
               </ScrollReveal>
-            );
-          })}
+            </SectionHeading>
+          </div>
         </div>
 
-        <CaseStudy />
+        <ol className="relative lg:col-span-7">
+          <span
+            aria-hidden
+            className="absolute bottom-4 left-[7px] top-4 w-px bg-gradient-to-b from-accent via-slate-900/15 to-transparent dark:via-white/10"
+          />
+          {experience.map((entry) => (
+            <ScrollReveal as="li" key={entry.id} className="relative pb-14 pl-10 last:pb-0">
+              <span
+                aria-hidden
+                className={`absolute left-0 top-1.5 grid size-[15px] place-items-center rounded-full border-2 ${
+                  entry.isPresent
+                    ? "border-accent bg-background-light dark:bg-background"
+                    : "border-slate-300 bg-background-light dark:border-white/20 dark:bg-background"
+                }`}
+              >
+                {entry.isPresent && <span className="size-1.5 rounded-full bg-accent" />}
+              </span>
+
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <time className="text-sm font-bold tabular-nums text-accent">
+                  {entry.period}
+                </time>
+                <span className="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-text-muted">
+                  <MapPinIcon className="size-3.5" />
+                  {entry.location}
+                </span>
+              </div>
+              <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900 md:text-[1.7rem] dark:text-text-primary">
+                {entry.role}
+              </h3>
+              <p className="font-semibold text-slate-600 dark:text-slate-300">
+                {entry.company}
+              </p>
+              <p className="mt-3 leading-relaxed text-slate-600 dark:text-text-muted">
+                {entry.summary}
+              </p>
+              {entry.highlights.length > 0 && (
+                <ul className="mt-4 space-y-2.5">
+                  {entry.highlights.map((item) => (
+                    <li
+                      key={item}
+                      className="relative pl-5 text-[15px] leading-relaxed text-slate-700 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2.5 before:bg-accent dark:text-slate-300"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies">
+                {entry.tags.map((tag) => (
+                  <li key={tag} className="tag">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            </ScrollReveal>
+          ))}
+        </ol>
       </div>
     </section>
   );

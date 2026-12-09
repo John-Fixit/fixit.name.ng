@@ -1,60 +1,50 @@
 # John Adeoye — Portfolio
 
-Production-ready personal portfolio for **John Adeoye**, Full-Stack Frontend Engineer. Built with Next.js 14 (App Router), TypeScript, TailwindCSS, and Framer Motion. Deploy-ready on Vercel.
+Personal portfolio for **John Adeoye**, full-stack developer (React · Next.js · Node.js). Live at [fixit.name.ng](https://fixit.name.ng).
 
-## Tech stack
+## Stack
 
-- **Next.js 14** (App Router)
+- **Next.js 16** (App Router, fully static output) and **React 19**
 - **TypeScript**
-- **TailwindCSS** (custom theme: background, surface, accent, highlight, text-primary, text-muted)
-- **Framer Motion** (scroll reveals, hero stagger, card hover + glow)
-- **next/font**: Syne (headings), DM Sans (body)
-- Single page with smooth scroll and hash navigation (#about, #experience, #projects, #contact)
-
-## Features
-
-- Light and dark mode (toggle in nav, persisted in `localStorage`)
-- Glassmorphism UI (hero, cards, nav, contact)
-- Mobile-first responsive layout (hamburger menu on small screens)
-- Scroll-triggered animations (Framer Motion `useInView` + variants)
-- Hero stagger animation; card hover lift + glow
-- **SEO**: Rich metadata (title, description, keywords), Open Graph, Twitter cards, JSON-LD (Person, WebSite), sitemap.xml, robots.txt, canonical URL. Optimized for search terms like “John Adeoye”, “Adeoye John”, “Fixit”, “frontend developer”, “Node.js developer”, “Lagos Nigeria developer”.
+- **Tailwind CSS 3** (theme tokens in `tailwind.config.ts`)
+- **Framer Motion 12** for scroll reveals, parallax and layout transitions; respects `prefers-reduced-motion`
+- `next/font` (Syne for display, DM Sans for body)
 
 ## Run locally
 
+Requires Node.js 20.9+.
+
 ```bash
 npm install
-npm run dev
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+## Editing content
 
-## Build
+Almost everything lives in **`src/data/site.ts`**:
 
-```bash
-npm run build
-npm start
-```
+| Export | What it controls |
+| --- | --- |
+| `site` | Name, title, contact details, availability, target roles |
+| `projects` | Work section (featured rows + filterable grid) |
+| `experience` | Experience timeline |
+| `caseStudy` | NCAA enterprise case study |
+| `capabilities`, `techStack`, `stats` | Skills section, marquee, hero stats |
+| `cv` | The downloadable CV (`public/cv/John-Adeoye-CV-FullStack.pdf`); replace the PDF to update it |
+| `testimonials` | Testimonials (section hides itself when empty) |
 
-## Deploy on Vercel
+See `docs/PROJECT_IMAGES.md` for adding project screenshots.
 
-1. Push the repo to GitHub/GitLab/Bitbucket.
-2. Import the project in [Vercel](https://vercel.com).
-3. Vercel will detect Next.js and use `npm run build` by default.
-4. Set **Root Directory** to the repo root if needed.
-5. Deploy.
+## Structure
 
-**SEO (production):** Set `NEXT_PUBLIC_SITE_URL` to your live URL (e.g. `https://johnadeoye.dev`) so sitemap, robots, and Open Graph URLs are correct. Add `public/og-image.png` (1200×630) for social previews.
+- `src/app/` — layout, page, metadata, `opengraph-image`, sitemap, robots, icons
+- `src/components/sections/` — page sections (Nav, Hero, Projects, Capabilities, CaseStudy, Experience, Testimonials, Resume, Contact, Footer)
+- `src/components/projects/` — project row/card, browser frame, illustrations
+- `src/components/ui/` — buttons, reveal animations, CV menu, icons
+- `src/hooks/` — `useActiveSection` for nav highlighting
 
-## Project structure
+## Deploy
 
-- `src/app/` — App Router layout, page, globals
-- `src/components/sections/` — Nav, Hero, About, Experience, Projects, TechMarquee, Contact, Footer
-- `src/components/ui/` — Button, GlassCard, SkillTag, ScrollReveal, Icons
-- `src/components/providers/` — ThemeProvider (light/dark)
-- `src/data/site.ts` — Copy, links, experience, projects, tech stack
-- `src/types/index.ts` — TypeScript interfaces
-
-## Content
-
-Edit `src/data/site.ts` to update name, tagline, experience, projects, social links, and footer. Replace project image URLs and CV link as needed.
+Deployed on Vercel. Set `NEXT_PUBLIC_SITE_URL` if the domain ever changes (defaults to `https://fixit.name.ng`); it drives canonical URLs, Open Graph, sitemap and JSON-LD.

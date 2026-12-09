@@ -1,165 +1,134 @@
-"use client";
-
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { GlassCard } from "@/components/ui/GlassCard";
-import { caseStudyNCAA } from "@/data/site";
-import {
-  ProblemIcon,
-  ApproachIcon,
-  ImpactIcon,
-  ChevronDownIcon,
-} from "@/components/ui/Icons";
-
-const sectionIcons: Record<string, React.ComponentType<{ className?: string }>> = {
-  problem: ProblemIcon,
-  approach: ApproachIcon,
-  impact: ImpactIcon,
-};
+import { caseStudy } from "@/data/site";
+import { RevealText } from "@/components/ui/RevealText";
+import { RevealItem, ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export function CaseStudy() {
-  const [expanded, setExpanded] = useState(false);
-  const data = caseStudyNCAA;
+  const data = caseStudy;
+  const meta = [
+    { label: "Client", value: data.client },
+    { label: "Role", value: data.role },
+    { label: "Duration", value: data.duration },
+    { label: "Team", value: data.team },
+  ];
+  const story = [data.problem, data.approach, data.impact];
 
   return (
-    <ScrollReveal className="mt-12 md:mt-16">
-      <GlassCard className="overflow-hidden">
-        <button
-          type="button"
-          onClick={() => setExpanded((e) => !e)}
-          className="w-full px-6 py-5 md:px-8 md:py-6 flex items-center justify-between text-left hover:bg-white/5 dark:hover:bg-white/5 transition-colors"
-        >
-          <div>
-            <h3 className="font-display text-xl md:text-2xl font-bold text-slate-900 dark:text-text-primary">
-              {data.projectTitle} — Case Study
-            </h3>
-            <p className="text-sm text-slate-500 dark:text-text-muted mt-1">
-              {data.client} · {data.role}
+    <section
+      id="case-study"
+      aria-labelledby="case-study-heading"
+      className="px-3 py-8 sm:px-6"
+    >
+      {/* Always-dark panel: gives the page a change of rhythm in both themes */}
+      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#0c0c12] px-5 py-16 text-text-primary sm:px-10 md:rounded-[3rem] md:px-16 md:py-24">
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <div className="grid-pattern absolute inset-0 opacity-60" />
+          <div className="absolute -right-32 -top-32 size-[30rem] rounded-full bg-accent/25 blur-[140px]" />
+          <div className="absolute -bottom-40 left-1/4 size-[24rem] rounded-full bg-highlight/10 blur-[120px]" />
+        </div>
+
+        <div className="relative mx-auto max-w-6xl">
+          <ScrollReveal>
+            <span className="eyebrow">
+              <span className="tabular-nums text-text-muted">03</span>
+              <span aria-hidden className="h-px w-8 bg-accent/60" />
+              Case study
+            </span>
+          </ScrollReveal>
+          <RevealText
+            id="case-study-heading"
+            text={data.title}
+            highlight={["aviation", "regulator"]}
+            className="mt-5 max-w-4xl font-display text-[2.25rem] font-bold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl"
+          />
+          <ScrollReveal delay={0.1}>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text-muted">
+              {data.overview}
             </p>
-          </div>
-          <motion.span
-            animate={{ rotate: expanded ? 180 : 0 }}
-            transition={{ duration: 0.2 }}
-            className="shrink-0 p-2 rounded-lg bg-white/5 dark:bg-white/5"
+          </ScrollReveal>
+
+          <ScrollReveal
+            stagger={0.08}
+            as="ul"
+            className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 lg:grid-cols-4"
           >
-            <ChevronDownIcon className="size-5 text-slate-600 dark:text-text-muted" />
-          </motion.span>
-        </button>
-
-        <AnimatePresence>
-          {expanded && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="overflow-hidden"
-            >
-              <div className="px-6 pb-6 md:px-8 md:pb-8 pt-0 border-t border-white/5 dark:border-white/5 space-y-8">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-6">
-                  <div className="text-xs text-slate-500 dark:text-text-muted space-y-1">
-                    <p><strong className="text-slate-700 dark:text-text-primary">Client</strong> {data.client}</p>
-                    <p><strong className="text-slate-700 dark:text-text-primary">Duration</strong> {data.duration}</p>
-                    <p><strong className="text-slate-700 dark:text-text-primary">Team</strong> {data.team}</p>
-                  </div>
-                </div>
-
-                <p className="text-slate-600 dark:text-text-muted leading-relaxed">
-                  {data.overview}
+            {meta.map((item) => (
+              <RevealItem
+                as="li"
+                key={item.label}
+                className="bg-[#0c0c12]/95 p-5 md:p-6"
+              >
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-text-muted">
+                  {item.label}
                 </p>
+                <p className="mt-2 text-sm font-medium leading-snug text-text-primary">
+                  {item.value}
+                </p>
+              </RevealItem>
+            ))}
+          </ScrollReveal>
 
-                <div className="grid md:grid-cols-3 gap-6">
-                  {[
-                    { key: "problem", section: data.problem },
-                    { key: "approach", section: data.approach },
-                    { key: "impact", section: data.impact },
-                  ].map(({ key, section }) => {
-                    const Icon = sectionIcons[section.icon] ?? ProblemIcon;
-                    return (
-                      <div
-                        key={key}
-                        className="glass rounded-xl p-5 border border-white/5 dark:border-white/5"
-                      >
-                        <div className="flex items-center gap-2 mb-3">
-                          <span className="p-2 rounded-lg bg-accent/10 text-accent">
-                            <Icon className="size-4" />
-                          </span>
-                          <h4 className="font-display font-bold text-slate-900 dark:text-text-primary">
-                            {section.title}
-                          </h4>
-                        </div>
-                        <p className="text-sm text-slate-600 dark:text-text-muted leading-relaxed">
-                          {section.description}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
+          <ScrollReveal stagger={0.12} className="mt-16 grid gap-10 md:grid-cols-3 md:gap-8">
+            {story.map((section, i) => (
+              <RevealItem key={section.title}>
+                <p className="font-display text-5xl font-bold leading-none text-white/15">
+                  0{i + 1}
+                </p>
+                <h3 className="mt-5 font-display text-xl font-bold">
+                  {section.title}
+                </h3>
+                <p className="mt-3 leading-relaxed text-text-muted">
+                  {section.description}
+                </p>
+              </RevealItem>
+            ))}
+          </ScrollReveal>
 
-                <div>
-                  <h4 className="font-display font-bold text-slate-900 dark:text-text-primary mb-3">
-                    Engineering impact
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {data.impactStats.map((stat) => (
-                      <span
-                        key={stat}
-                        className="px-3 py-1.5 rounded-lg bg-slate-200/80 dark:bg-slate-800/80 text-slate-700 dark:text-text-muted text-xs font-medium border border-slate-200 dark:border-white/5"
-                      >
-                        {stat}
-                      </span>
+          <div className="mt-16 border-t border-white/10 pt-12">
+            <h3 className="font-display text-lg font-bold">
+              Five systems, one component library
+            </h3>
+            <ScrollReveal
+              stagger={0.07}
+              as="ul"
+              className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5"
+            >
+              {data.subsystems.map((sub) => (
+                <RevealItem
+                  as="li"
+                  key={sub.title}
+                  className="group rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-colors duration-300 hover:border-accent/40 hover:bg-accent/[0.06]"
+                >
+                  <span
+                    className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                      sub.ownership.startsWith("Sole")
+                        ? "bg-accent/20 text-[#a9a4ff]"
+                        : "bg-white/10 text-text-muted"
+                    }`}
+                  >
+                    {sub.ownership}
+                  </span>
+                  <p className="mt-3 font-semibold">{sub.title}</p>
+                  <ul className="mt-2 space-y-1 text-[13px] leading-snug text-text-muted">
+                    {sub.items.map((item) => (
+                      <li key={item}>{item}</li>
                     ))}
-                  </div>
-                </div>
-
-                {data.contributions && data.contributions.length > 0 && (
-                  <div>
-                    <h4 className="font-display font-bold text-slate-900 dark:text-text-primary mb-3">
-                      Project contributions
-                    </h4>
-                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                      {data.contributions.map((c) => (
-                        <div
-                          key={c.title}
-                          className="p-4 rounded-xl bg-slate-100/80 dark:bg-slate-800/50 border border-slate-200/50 dark:border-white/5"
-                        >
-                          <p className="font-semibold text-slate-900 dark:text-text-primary text-sm mb-2">
-                            {c.title}
-                          </p>
-                          <ul className="text-xs text-slate-600 dark:text-text-muted space-y-1">
-                            {c.items.map((item) => (
-                              <li key={item} className="list-disc list-inside">
-                                {item}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                <div>
-                  <h4 className="font-display font-bold text-slate-900 dark:text-text-primary mb-3">
-                    Tech stack
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {data.techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </GlassCard>
-    </ScrollReveal>
+                  </ul>
+                </RevealItem>
+              ))}
+            </ScrollReveal>
+            <ul className="mt-8 flex flex-wrap gap-2" aria-label="Tech stack">
+              {data.stack.map((tech) => (
+                <li
+                  key={tech}
+                  className="rounded-full border border-white/10 px-3 py-1 text-xs font-semibold text-text-muted"
+                >
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

@@ -1,78 +1,54 @@
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://johnadeoye.dev";
+import { capabilities, experience, site, siteUrl } from "@/data/site";
+
+/** Escape "<" so JSON content can't break out of the script tag. */
+const serialize = (data: object) =>
+  JSON.stringify(data).replace(/</g, "\\u003c");
 
 export function JsonLd() {
   const person = {
-    "@context": "https://schema.org",
     "@type": "Person",
-    name: "John Adeoye",
-    alternateName: ["Adeoye John", "Fixit", "John Fixit"],
-    jobTitle: "Frontend Engineer",
-    description:
-      "Frontend Developer with 3+ years building enterprise systems. React, TypeScript, Node.js. Lagos, Nigeria.",
-    url: SITE_URL,
-    image: `${SITE_URL}/og-image.png`,
-    email: "johnfixit293@gmail.com",
+    "@id": `${siteUrl}/#person`,
+    name: site.name,
+    alternateName: site.alternateNames,
+    jobTitle: site.title,
+    description: site.summary,
+    url: siteUrl,
+    image: `${siteUrl}/logo.png`,
+    email: `mailto:${site.email}`,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Lagos",
       addressCountry: "NG",
     },
-    sameAs: [
-      "https://www.linkedin.com/in/adeoye-john-413b67229",
-      "https://github.com/John-Fixit",
-    ],
-    knowsAbout: [
-      "React",
-      "TypeScript",
-      "Next.js",
-      "Node.js",
-      "Frontend Development",
-      "Web Development",
-    ],
+    sameAs: [site.linkedin, site.github],
+    knowsAbout: Array.from(
+      new Set(capabilities.flatMap((c) => c.skills.slice(0, 5)))
+    ),
     worksFor: {
       "@type": "Organization",
-      name: "Clan Africa Tech Innovation",
+      name: experience[0].company,
     },
   };
 
-  const website = {
+  const graph = {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "John Adeoye — Frontend Developer",
-    url: SITE_URL,
-    description:
-      "Portfolio of John Adeoye, Frontend Developer and React engineer in Lagos, Nigeria.",
-    author: {
-      "@type": "Person",
-      name: "John Adeoye",
-    },
-    inLanguage: "en-US",
-  };
-
-  const profilePage = {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    mainEntity: {
-      "@type": "Person",
-      name: "John Adeoye",
-      jobTitle: "Frontend Engineer",
-    },
+    "@graph": [
+      person,
+      {
+        "@type": "ProfilePage",
+        "@id": `${siteUrl}/#profile`,
+        url: siteUrl,
+        name: `${site.name}, ${site.title}`,
+        mainEntity: { "@id": `${siteUrl}/#person` },
+        inLanguage: "en",
+      },
+    ],
   };
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePage) }}
-      />
-    </>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: serialize(graph) }}
+    />
   );
 }

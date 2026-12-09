@@ -1,61 +1,109 @@
-"use client";
-
-import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { Button } from "@/components/ui/Button";
 import { site, socialLinks } from "@/data/site";
-import { LinkedInIcon, GitHubIcon, MailIcon } from "@/components/ui/Icons";
-
-const icons: Record<string, React.ComponentType<{ className?: string }>> = {
-  linkedin: LinkedInIcon,
-  github: GitHubIcon,
-  mail: MailIcon,
-};
+import { RevealText } from "@/components/ui/RevealText";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { ButtonLink } from "@/components/ui/Button";
+import { CopyButton } from "@/components/ui/CopyButton";
+import { CvButton } from "@/components/ui/CvButton";
+import {
+  ArrowUpRightIcon,
+  MapPinIcon,
+  PhoneIcon,
+  socialIcons,
+} from "@/components/ui/Icons";
 
 export function Contact() {
+  const phoneHref = `tel:${site.phone.replace(/\s/g, "")}`;
+
   return (
-    <section id="contact" className="py-16 md:py-24 px-4 sm:px-6">
-      <ScrollReveal className="max-w-4xl mx-auto">
-        <div className="glass rounded-[2rem] md:rounded-[3rem] p-8 md:p-16 lg:p-20 text-center relative overflow-hidden">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-accent to-transparent opacity-50" />
-          <div className="relative z-10 space-y-6 md:space-y-8">
-            <h2 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 dark:text-text-primary">
-              Let&apos;s build something{" "}
-              <span className="text-accent italic">extraordinary</span> together.
-            </h2>
-            <p className="text-lg md:text-xl text-slate-600 dark:text-text-muted max-w-2xl mx-auto leading-relaxed">
-              Currently open to full-time senior roles and high-impact freelance
-              opportunities. Let&apos;s discuss your next big idea.
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="relative overflow-hidden px-4 pb-16 pt-24 sm:px-6 md:pt-32"
+    >
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute bottom-0 left-1/2 h-[28rem] w-[60rem] -translate-x-1/2 translate-y-1/3 rounded-full bg-accent/20 blur-[140px]" />
+      </div>
+
+      <div className="mx-auto max-w-6xl">
+        <ScrollReveal>
+          <span className="eyebrow">
+            <span className="tabular-nums text-slate-400 dark:text-text-muted">07</span>
+            <span aria-hidden className="h-px w-8 bg-accent/60" />
+            Contact
+          </span>
+        </ScrollReveal>
+
+        <RevealText
+          id="contact-heading"
+          text="Let's build something that ships."
+          highlight={["ships"]}
+          className="mt-6 max-w-5xl font-display text-[clamp(2.75rem,8vw,6.5rem)] font-bold leading-[0.95] tracking-[-0.04em] text-slate-900 dark:text-text-primary"
+        />
+
+        <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:items-end">
+          <ScrollReveal className="lg:col-span-7" delay={0.1}>
+            <p className="max-w-xl text-lg leading-relaxed text-slate-600 dark:text-text-muted">
+              I&apos;m looking for frontend, backend (Node.js) and full-stack
+              roles, remote or hybrid. The fastest way to reach me is email.
+              I usually reply within a day.
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-6 pt-4 md:pt-8">
-              <Button
-                variant="primary"
-                size="lg"
-                className="w-full sm:w-auto hover:shadow-accent-glow"
-                asChild
+            <div className="mt-8 flex items-center gap-3">
+              <a
+                href={`mailto:${site.email}`}
+                className="group inline-flex min-w-0 items-center gap-3 font-display text-xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-text-primary"
               >
-                <a href={`mailto:${site.email}`}>Hire Me Now</a>
-              </Button>
-              <div className="flex gap-3 md:gap-4">
-                {socialLinks.map((social) => {
-                  const Icon = icons[social.icon];
-                  return (
-                    <a
-                      key={social.name}
-                      href={social.href}
-                      className="size-12 md:size-14 glass flex items-center justify-center rounded-xl md:rounded-2xl hover:text-accent transition-all text-slate-600 dark:text-text-muted"
-                      aria-label={social.name}
-                    >
-                      {Icon && <Icon className="size-6 md:size-7" />}
-                    </a>
-                  );
-                })}
-              </div>
+                <span className="truncate bg-gradient-to-r from-accent to-accent bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-1 transition-[background-size] duration-500 group-hover:bg-[length:100%_2px]">
+                  {site.email}
+                </span>
+                <ArrowUpRightIcon className="size-6 shrink-0 text-accent transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+              </a>
+              <CopyButton value={site.email} label="email address" />
             </div>
-          </div>
-          <div className="absolute -bottom-24 -left-24 size-96 bg-accent/10 rounded-full blur-[120px] pointer-events-none" />
-          <div className="absolute -top-24 -right-24 size-96 bg-accent/10 rounded-full blur-[120px] pointer-events-none" />
+          </ScrollReveal>
+
+          <ScrollReveal className="space-y-6 lg:col-span-5" delay={0.2}>
+            <ul className="space-y-3 text-slate-600 dark:text-text-muted">
+              <li>
+                <a
+                  href={phoneHref}
+                  className="inline-flex items-center gap-3 transition-colors hover:text-accent"
+                >
+                  <PhoneIcon className="size-5 text-accent" />
+                  {site.phone}
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <MapPinIcon className="size-5 text-accent" />
+                {site.location} · {site.workPreference}
+              </li>
+            </ul>
+            <div className="flex flex-wrap items-center gap-3">
+              <ButtonLink href={`mailto:${site.email}`}>Email me</ButtonLink>
+              <CvButton variant="glass" />
+            </div>
+            <ul className="flex gap-2" aria-label="Profiles">
+              {socialLinks.map((social) => {
+                const Icon = socialIcons[social.icon];
+                const external = social.icon !== "mail";
+                return (
+                  <li key={social.name}>
+                    <a
+                      href={social.href}
+                      {...(external
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
+                      aria-label={social.name}
+                      className="glass grid size-12 place-items-center rounded-full text-slate-600 transition-[color,transform] hover:-translate-y-0.5 hover:text-accent dark:text-text-muted"
+                    >
+                      <Icon className="size-5" />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </ScrollReveal>
         </div>
-      </ScrollReveal>
+      </div>
     </section>
   );
 }

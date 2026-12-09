@@ -1,47 +1,49 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
+import { MotionConfig } from "framer-motion";
 
 type Theme = "light" | "dark";
 
 interface ThemeContextType {
   theme: Theme;
-  setTheme: (theme: Theme) => void;
   toggleTheme: () => void;
 }
 
-const defaultContext: ThemeContextType = {
+const ThemeContext = createContext<ThemeContextType>({
   theme: "dark",
-  setTheme: () => {},
   toggleTheme: () => {},
-};
+});
 
-const ThemeContext = createContext<ThemeContextType>(defaultContext);
+function applyTheme(theme: Theme) {
+  document.documentElement.classList.remove("dark", "light");
+  document.documentElement.classList.add(theme);
+  document.documentElement.style.colorScheme = theme;
+}
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
-    const stored = localStorage.getItem("theme") as Theme | null;
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const initial = stored ?? (prefersDark ? "dark" : "light");
-    setThemeState(initial);
-    document.documentElement.classList.remove("dark", "light");
-    document.documentElement.classList.add(initial);
+    // The inline script in layout.tsx already set the class before paint;
+    // read it back so React state matches without a flash.
+    const initial: Theme = document.documentElement.classList.contains("dark")
+      ? "dark"
+      : "light";
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing with the pre-hydration theme class
+    setTheme(initial);
   }, []);
 
-  const setTheme = (next: Theme) => {
-    setThemeState(next);
+  const toggleTheme = () => {
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    setTheme(next);
     localStorage.setItem("theme", next);
-    document.documentElement.classList.remove("dark", "light");
-    document.documentElement.classList.add(next);
+    applyTheme(next);
   };
 
-  const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
-
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
-      {children}
+    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </ThemeContext.Provider>
   );
 }
