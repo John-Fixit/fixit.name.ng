@@ -1,46 +1,94 @@
-"use client";
-
-import { useRef } from "react";
-import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { GlassCard } from "@/components/ui/GlassCard";
+import type { Testimonial } from "@/types";
 import { testimonials } from "@/data/site";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+
+function initials(name: string) {
+  const parts = name.trim().split(/\s+/);
+  return (parts.length > 1 ? parts[0][0] + parts[parts.length - 1][0] : name.slice(0, 2)).toUpperCase();
+}
+
+function TestimonialCard({ t, hidden }: { t: Testimonial; hidden?: boolean }) {
+  return (
+    <li aria-hidden={hidden} className="w-[320px] shrink-0 sm:w-[380px]">
+      <figure className="glass flex h-full flex-col rounded-3xl p-6 sm:p-7">
+        <div className="flex items-start justify-between gap-3">
+          <span aria-hidden className="font-display text-5xl leading-none text-accent/40">
+            &ldquo;
+          </span>
+          {t.project && (
+            <span className="mt-1 truncate rounded-full bg-accent/10 px-2.5 py-1 text-[11px] font-semibold text-accent">
+              {t.project}
+            </span>
+          )}
+        </div>
+        <blockquote className="-mt-3 flex-1 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
+          {t.quote}
+        </blockquote>
+        <figcaption className="mt-6 flex items-center gap-3">
+          <span
+            aria-hidden
+            className="grid size-10 shrink-0 place-items-center rounded-full bg-accent/15 text-xs font-bold text-accent"
+          >
+            {initials(t.name)}
+          </span>
+          <span>
+            <span className="block text-sm font-semibold text-slate-900 dark:text-text-primary">
+              {t.name}
+            </span>
+            <span className="block text-xs text-slate-500 dark:text-text-muted">
+              {t.organization ? `${t.role}, ${t.organization}` : t.role}
+            </span>
+          </span>
+        </figcaption>
+      </figure>
+    </li>
+  );
+}
+
+function Row({ items, reverse }: { items: Testimonial[]; reverse?: boolean }) {
+  return (
+    <div className="mask-fade-x overflow-hidden motion-reduce:overflow-x-auto">
+      <ul
+        className={`marquee-track flex w-max gap-5 py-2 ${
+          reverse ? "animate-marquee-reverse" : "animate-marquee"
+        }`}
+      >
+        {items.map((t) => (
+          <TestimonialCard key={t.id} t={t} />
+        ))}
+        {/* Duplicate set for a seamless loop */}
+        {items.map((t) => (
+          <TestimonialCard key={`${t.id}-dup`} t={t} hidden />
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export function Testimonials() {
-  const scrollRef = useRef<HTMLDivElement>(null);
+  if (testimonials.length === 0) return null;
+  const mid = Math.ceil(testimonials.length / 2);
 
   return (
     <section
       id="testimonials"
-      className="py-16 md:py-24 px-4 sm:px-6 bg-slate-100/50 dark:bg-surface/30"
+      aria-labelledby="testimonials-heading"
+      className="py-24 md:py-32"
     >
-      <div className="max-w-7xl mx-auto">
-        <ScrollReveal className="mb-10 md:mb-12">
-          <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-text-primary">
-            What people say
-          </h2>
-        </ScrollReveal>
-        <div
-          ref={scrollRef}
-          className="flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-thin scrollbar-track-transparent scrollbar-thumb-slate-300 dark:scrollbar-thumb-slate-700 md:grid md:grid-cols-3 md:overflow-visible md:gap-6"
-        >
-          {testimonials.map((t) => (
-            <ScrollReveal key={t.id} className="min-w-[280px] md:min-w-0 shrink-0 snap-center">
-              <GlassCard className="p-6 md:p-8 h-full flex flex-col">
-                <p className="text-slate-600 dark:text-text-muted leading-relaxed mb-6 flex-1">
-                  &ldquo;{t.quote}&rdquo;
-                </p>
-                <div>
-                  <p className="font-semibold text-slate-900 dark:text-text-primary">
-                    {t.name}
-                  </p>
-                  <p className="text-sm text-slate-500 dark:text-text-muted">
-                    {t.role} · {t.company}
-                  </p>
-                </div>
-              </GlassCard>
-            </ScrollReveal>
-          ))}
-        </div>
+      <div className="px-4 sm:px-6">
+        <SectionHeading
+          index="05"
+          id="testimonials-heading"
+          eyebrow="Kind words"
+          title="What teammates and clients say."
+          highlight={["teammates", "clients"]}
+          align="center"
+          className="mx-auto max-w-6xl"
+        />
+      </div>
+      <div className="mt-14 space-y-5 md:mt-16">
+        <Row items={testimonials.slice(0, mid)} />
+        <Row items={testimonials.slice(mid)} reverse />
       </div>
     </section>
   );

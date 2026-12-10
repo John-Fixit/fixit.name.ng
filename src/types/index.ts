@@ -1,26 +1,12 @@
-export interface ExperienceEntry {
-  id: string;
-  company: string;
-  role: string;
-  period: string;
-  isPresent?: boolean;
-  description: string;
-  tags: string[];
-  icon: string;
+export interface NavLink {
+  label: string;
+  href: `#${string}`;
 }
 
-export interface Project {
-  id: string;
-  title: string;
-  description: string;
-  image?: string;
-  tags: string[];
-  link?: string;
-  repo?: string;
-  progress?: number;
-  progressLabel?: string;
-  objectShape?: "object-cover" | "object-contain";
-  layout: "large" | "small" | "wide" | "tall";
+export interface SocialLink {
+  name: string;
+  href: string;
+  icon: "linkedin" | "github" | "mail";
 }
 
 export interface StatCard {
@@ -28,15 +14,63 @@ export interface StatCard {
   label: string;
 }
 
-export interface SocialLink {
-  name: string;
+export interface CvFile {
+  title: string;
+  focus: string;
+  description: string;
   href: string;
-  icon: "linkedin" | "github" | "mail" | "twitter" | "dribbble" | "medium";
+  /** Name the browser saves the download as. */
+  fileName: string;
+  pages: number;
+  updated: string;
 }
 
-export interface NavLink {
-  label: string;
-  href: string;
+export interface Capability {
+  id: string;
+  title: string;
+  headline: string;
+  description: string;
+  skills: string[];
+  proof: string;
+}
+
+export interface ExperienceEntry {
+  id: string;
+  company: string;
+  role: string;
+  period: string;
+  location: string;
+  isPresent?: boolean;
+  summary: string;
+  highlights: string[];
+  tags: string[];
+}
+
+export type ProjectKind = "fullstack" | "frontend";
+
+export type ProjectStatus = "live" | "in-development" | "awaiting-deployment";
+
+/** Bespoke illustrations for projects that don't have a public screenshot yet. */
+export type ProjectIllustration = "schema" | "pass";
+
+export interface Project {
+  id: string;
+  title: string;
+  tagline: string;
+  description: string;
+  kind: ProjectKind;
+  status: ProjectStatus;
+  /** Shown next to the status, e.g. "Used by Fundquest" or "~70% complete". */
+  statusNote?: string;
+  role: string;
+  highlights: string[];
+  metrics?: string[];
+  stack: string[];
+  featured?: boolean;
+  image?: string;
+  illustration?: ProjectIllustration;
+  link?: string;
+  repo?: string;
 }
 
 export interface Testimonial {
@@ -44,17 +78,24 @@ export interface Testimonial {
   quote: string;
   name: string;
   role: string;
-  company: string;
+  organization?: string;
+  /** The project the quote is about, shown as a small tag. */
+  project?: string;
 }
 
 export interface CaseStudySection {
   title: string;
   description: string;
-  icon: string;
+}
+
+export interface CaseStudySubsystem {
+  title: string;
+  ownership: string;
+  items: string[];
 }
 
 export interface CaseStudyData {
-  projectTitle: string;
+  title: string;
   client: string;
   duration: string;
   role: string;
@@ -63,37 +104,12 @@ export interface CaseStudyData {
   problem: CaseStudySection;
   approach: CaseStudySection;
   impact: CaseStudySection;
-  impactStats: string[];
-  techStack: string[];
-  contributions?: { title: string; items: string[] }[];
+  subsystems: CaseStudySubsystem[];
+  stack: string[];
 }
 
 export interface EducationEntry {
   degree: string;
   institution: string;
   period: string;
-}
-
-export interface ResumeData {
-  contact: {
-    phone: string;
-    email: string;
-    location: string;
-    portfolio: string;
-    linkedin: string;
-    github: string;
-  };
-  summary: string;
-  skills: { category: string; items: string[] }[];
-  education: EducationEntry[];
-  experience: ExperienceEntry[];
-  availability?: string;
-  language?: string;
-}
-
-export interface BlogPostTeaser {
-  id: string;
-  title: string;
-  category: string;
-  comingSoon: boolean;
 }

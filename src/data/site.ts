@@ -1,464 +1,623 @@
 import type {
-  ExperienceEntry,
-  Project,
-  StatCard,
-  SocialLink,
-  NavLink,
-  Testimonial,
+  Capability,
   CaseStudyData,
-  ResumeData,
-  BlogPostTeaser,
+  CvFile,
+  EducationEntry,
+  ExperienceEntry,
+  NavLink,
+  Project,
+  SocialLink,
+  StatCard,
+  Testimonial,
 } from "@/types";
+
+/** Canonical URL used by metadata, sitemap, robots and JSON-LD. */
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://fixit.name.ng"
+).replace(/\/$/, "");
 
 export const site = {
   name: "John Adeoye",
-  title: "Frontend Engineer",
-  tagline: "Available for new projects",
-  heroSubtitle: "3+ years building enterprise systems for government & fintech",
-  openToWorkBanner: "Open to full-time & remote roles · March 2026",
+  alternateNames: ["Adeoye John", "Fixit", "John Fixit"],
+  title: "Full-Stack Developer",
+  stackLine: "React · Next.js · Node.js",
+  location: "Lagos, Nigeria",
+  timezone: "WAT (UTC+1)",
+  workPreference: "Remote or hybrid",
+  availability: "Available · 1 month notice",
   email: "johnfixit293@gmail.com",
   phone: "+234 808 715 4982",
-  location: "Lagos, Nigeria | Open to Remote",
-  portfolioUrl: "https://fixit.name.ng",
-  cvUrl: "/John_Adeoye_CV.pdf",
-  description:
-    "Frontend Engineer with 3+ years of experience building secure, workflow-driven enterprise applications across government and fintech sectors. Experienced in designing complex role-based interfaces, multi-level approval systems, and scalable component architectures.",
-  roles: ["Frontend Engineer", "Full-Stack Developer", "React Specialist"],
+  linkedin: "https://www.linkedin.com/in/adeoye-john-413b67229",
+  github: "https://github.com/John-Fixit",
+  summary:
+    "Full-stack developer with 3+ years building fast, accessible React and Next.js products for fintech, nonprofit and enterprise teams, backed by Node.js and Express APIs on MongoDB and MySQL. I ship complete, live systems (authentication, role-based access, payments, file uploads and admin tools) and I own frontends that teams rely on every day.",
+  targetRoles: [
+    "Frontend Engineer",
+    "Backend Engineer (Node.js)",
+    "Full-Stack Developer",
+  ],
 };
 
 export const navLinks: NavLink[] = [
-  { label: "About", href: "#about" },
+  { label: "Work", href: "#work" },
+  { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
   { label: "Resume", href: "#resume" },
+  { label: "Contact", href: "#contact" },
 ];
 
-export const skills = [
-  "React",
-  "TypeScript",
-  "Next.js",
-  "JavaScript",
-  "Tailwind",
-  "Redux",
-  "Zustand",
-  "REST APIs",
-  "Git",
-  "Agile",
+export const socialLinks: SocialLink[] = [
+  { name: "GitHub", href: site.github, icon: "github" },
+  { name: "LinkedIn", href: site.linkedin, icon: "linkedin" },
+  { name: "Email", href: `mailto:${site.email}`, icon: "mail" },
 ];
 
-export const stats: StatCard[] = [
-  { value: "3+", label: "Years Experience" },
-  { value: "5+", label: "Production Systems" },
-  { value: "10+", label: "Projects Contributed To" },
-  { value: "Now", label: "Currently at Clan Africa / NCAA" },
-];
-
-export const experience: ExperienceEntry[] = [
-  {
-    id: "clan-africa-ncaa",
-    company: "Clan Africa Tech Innovation (NCAA Enterprise Systems)",
-    role: "Frontend Engineer",
-    period: "2023 – Present",
-    isPresent: true,
-    description:
-      "Contributed to enterprise-grade internal systems supporting aviation operations, including HR workflows, procurement processes, case tracking, and inventory management. Also contributed as a frontend developer to Lyncs (a unified transportation booking app) and Statisense (frontend features in the Immortal BI module for real-time business intelligence insights).",
-    tags: ["React", "Next.js", "TypeScript", "Zustand", "REST APIs", "Agile"],
-    icon: "work",
-  },
-  {
-    id: "freelance",
-    company: "Freelance",
-    role: "Freelance Frontend Developer (Remote)",
-    period: "2024 – Present",
-    isPresent: true,
-    description:
-      "Architected and implemented frontend systems for a credit-commerce platform supporting installment purchases, bill payments, and fuel services. Built secure onboarding and dashboard experiences for a digital loan platform. Designed mobile-first UI architecture optimized for performance and accessibility.",
-    tags: ["React", "Next.js", "TypeScript", "Tailwind", "REST APIs"],
-    icon: "work",
-  },
-  {
-    id: "sqi-internship",
-    company: "SQI College of ICT / LAUTECH",
-    role: "Web Developer",
-    period: "2021 – 2023",
-    description:
-      "Designed and implemented interactive web interfaces using HTML, CSS, and JavaScript. Improved user engagement through modern UI patterns and clean layouts. Gained hands-on experience working on real-world web applications in team environments.",
-    tags: ["HTML5", "CSS3", "JavaScript"],
-    icon: "history",
-  },
-];
-
-export const caseStudyNCAA: CaseStudyData = {
-  projectTitle: "Enterprise Government Systems",
-  client: "Nigerian Civil Aviation Authority (NCAA)",
-  duration: "2024 – Present",
-  role: "Frontend Engineer",
-  team: "3 Frontend Engineers (HRIS) . 3 Frontend developers(Legal Case Management) . Sole Developer (other Sub systems)",
-  overview:
-    "Contributed to internal enterprise systems supporting HR management, procurement workflows, legal case tracking, executive document routing, and requisition and inventory operations. Delivered role-aware interfaces, multi-level approval UIs, and scalable frontend architecture for confidential government use. Sole developer for the procurement, requisition/store, and executive e-document workflow platforms.",
-  problem: {
-    title: "Problem",
-    description:
-      "NCAA required a unified set of internal systems to support HR operations, procurement, legal case management, executive document routing, and inventory—each with strict role-based access and multi-level approval workflows for a national regulatory authority.",
-    icon: "problem",
-  },
-  approach: {
-    title: "Approach",
-    description:
-      "Built role-aware dashboards and staff interfaces; sole frontend developer for Procurement, Requisition/Store, and Executive E-Document workflow platforms. Designed multi-level approval interfaces with dynamic state transitions and audit-aware UI patterns. Developed reusable component architecture shared across multiple enterprise applications and integrated with REST APIs for secure, performant data exchange.",
-    icon: "approach",
-  },
-  impact: {
-    title: "Impact",
-    description:
-      "Delivered production systems used across multiple departments within a national regulatory authority. Reduced UI duplication via shared component libraries. Improved workflow clarity and approval traceability through structured interface design. Maintained high-performance standards across complex data-heavy interfaces.",
-    icon: "impact",
-  },
-  impactStats: [
-    "Production systems serving internal operations",
-    "Multi-step workflow and approval complexity",
-    "Role-based permissions and access control",
-    "5 sub-systems (HR, Procurement, Legal, Executive E-Doc, Requisition & Store)",
-    "Maintainable, scalable frontend architecture",
-  ],
-  techStack: [
-    "React",
-    "TypeScript",
-    "Zustand",
-    "REST APIs",
-    "Role-based UI",
-    "Responsive design",
-  ],
-  contributions: [
-    {
-      title: "HR Management System",
-      items: [
-        "Contributed to frontend development",
-        "Built role-aware dashboards and staff interfaces",
-        "Currently sole frontend maintainer",
-      ],
-    },
-    {
-      title: "Procurement Workflow System",
-      items: [
-        "Sole frontend developer",
-        "Built multi-level approval workflow UI",
-        "Implemented dynamic forms and status tracking",
-      ],
-    },
-    {
-      title: "Requisition & Store Management",
-      items: [
-        "Designed and built inventory and requisition interfaces",
-        "Implemented lifecycle tracking and fulfillment workflows",
-      ],
-    },
-    {
-      title: "Executive E-Document Routing",
-      items: [
-        "Built document routing interface for executive approvals",
-        "Implemented role-based visibility and action controls",
-        "Designed traceability and history views",
-      ],
-    },
-    {
-      title: "Legal Case Management",
-      items: [
-        "Collaborated on frontend implementation",
-        "Built case tracking and document indexing interfaces",
-      ],
-    },
-  ],
+export const cv: CvFile = {
+  title: "Full-Stack Developer CV",
+  focus: "React · Next.js · Node.js",
+  description:
+    "Enterprise frontends, the APIs and databases behind them, and the products I've shipped end to end.",
+  href: "/cv/John-Adeoye-CV-FullStack.pdf",
+  fileName: "John-Adeoye-CV.pdf",
+  pages: 4,
+  updated: "December 2026",
 };
 
-export const techStack = [
-  "REACT",
-  "TYPESCRIPT",
-  "NEXT.JS",
-  "NODE.JS",
-  "ZUSTAND",
-  "TAILWIND",
-  "REST APIs",
-  "GIT",
-  "AGILE",
+export const stats: StatCard[] = [
+  { value: "3+", label: "Years shipping production software" },
+  { value: "4", label: "Enterprise platforms where I own the frontend" },
+  { value: "3", label: "Backends designed and built, 2 already live" },
+  { value: "10k+", label: "Records per view, optimised for speed" },
 ];
 
-/** Number of projects shown in the featured bento grid before "View Archive" expands. */
-export const FEATURED_PROJECTS_COUNT = 5;
+export const techStack = [
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Node.js",
+  "Express",
+  "MongoDB",
+  "MySQL",
+  "TanStack Query",
+  "Zustand",
+  "Tailwind CSS",
+  "Paystack",
+  "Cypress",
+];
 
-/**
- * Project images: add an `image` URL (string) to each project when you have one.
- * Recommended: landing page hero or main app screen, 16:9 or 4:3, ~800–1200px wide.
- * Host on a CDN or in /public and use the path. Until then, a gradient + initial is shown.
- */
+export const capabilities: Capability[] = [
+  {
+    id: "frontend",
+    title: "Frontend",
+    headline: "Interfaces teams rely on every day",
+    description:
+      "Role-based dashboards, multi-step approval flows and data-heavy views built from reusable, typed components.",
+    skills: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "TanStack Query / Router / Table",
+      "Zustand",
+      "Redux Toolkit",
+      "React Hook Form + Zod",
+      "Tailwind CSS",
+      "HeroUI",
+      "Ant Design",
+    ],
+    proof: "Sole frontend engineer on 3 NCAA platforms, maintainer of a 4th",
+  },
+  {
+    id: "backend",
+    title: "Backend",
+    headline: "APIs with the hard parts done right",
+    description:
+      "REST APIs on Node.js and Express with clean contracts, secure sessions, validation and documentation.",
+    skills: [
+      "Node.js",
+      "Express",
+      "MongoDB (Mongoose)",
+      "MySQL (Sequelize)",
+      "JWT + httpOnly cookies",
+      "Role-based access control",
+      "Joi validation",
+      "Helmet + rate limiting",
+      "Swagger",
+    ],
+    proof: "23 route modules and 33 data models behind PBARA",
+  },
+  {
+    id: "delivery",
+    title: "Integrations & delivery",
+    headline: "From payment webhook to production",
+    description:
+      "Third-party integrations, end-to-end tests and the collaboration that gets releases out on time.",
+    skills: [
+      "Paystack (verify + webhooks)",
+      "Mono Connect",
+      "Cloudinary",
+      "Clerk",
+      "Resend",
+      "Cypress E2E",
+      "CI/CD",
+      "Vercel",
+      "Figma",
+      "SEO",
+    ],
+    proof: "Cypress E2E tests for core workflows in the CI/CD pipeline",
+  },
+];
+
 export const projects: Project[] = [
   {
-    id: "mewizo",
-    image: "/projects/mewizo-home.png",
-    title: "Mewizo",
+    id: "immortal-bi",
+    title: "Statisense Immortal BI",
+    tagline: "AI-powered data and analytics platform",
     description:
-      "Event reminder and gifting app: connect friends, set event dates and custom wishes, and send automated messages. Includes a shopping layer so users can attach gifts to wishes. Built the frontend end-to-end.",
-    tags: ["NEXT.JS", "TYPESCRIPT", "ZUSTAND", "TAILWIND", "HERO UI"],
-    layout: "large",
-    objectShape: "object-contain",
-    link: "https://www.mewizo.com",
-    repo: "",
+      "Immortal is an AI data platform with agents for tax, HR and markets. I build product features end to end on the frontend, from tax filing flows to the data-connections catalogue.",
+    kind: "frontend",
+    status: "live",
+    role: "Frontend Engineer · Clan Africa",
+    highlights: [
+      "Built the Tax agent's e-invoicing module: onboarding, invoice tracking and filing in one place",
+      "Implemented VAT return filing from ERP sales records, with an editable review step and reusable saved returns",
+      "Designed Lagos State PAYE onboarding as a guided conversation and rebuilt the Tax agent home into action cards",
+      "Integrated Mono bank linking and rebuilt the data-connections catalogue (about 20 sources)",
+    ],
+    metrics: ["~20 data sources", "Tax · HR · BI agents"],
+    stack: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "TanStack Query",
+      "Zustand",
+      "HeroUI",
+      "Tailwind CSS",
+    ],
+    featured: true,
+    image: "/projects/immortal.jpg",
+    link: "https://www.useimmortal.com",
+  },
+  {
+    id: "pbara",
+    title: "PBARA",
+    tagline: "Church association management platform",
+    description:
+      "Lets a church association manage its member churches, local groups and members online, replacing paper records and spreadsheets. I designed the API, built the admin dashboard and shipped the public website.",
+    kind: "fullstack",
+    status: "live",
+    role: "Full-stack · Sole developer",
+    highlights: [
+      "Designed and built the REST API: secure sign-in, role-based permissions, members, events, finances, news and activity logs",
+      "JWT authentication with RBAC and audit logging, so every admin action is traceable",
+      "Approval workflow for new local groups: leaders request, administrators review before members move in",
+      "Admin dashboard so staff publish news, events and photos without a developer",
+    ],
+    metrics: ["23 API modules", "33 data models", "Audit logging"],
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Cloudinary",
+      "Resend",
+    ],
+    featured: true,
+    image: "/projects/pbara.jpg",
+    link: "https://pbara.org.ng",
+  },
+  {
+    id: "dgdf",
+    title: "DGDF",
+    tagline: "Charity website and donation platform",
+    description:
+      "A website and admin system that lets a charity share its work, take donations and manage its content in one place, built SEO-first.",
+    kind: "fullstack",
+    status: "live",
+    role: "Full-stack · Sole developer",
+    highlights: [
+      "Paystack integrated end to end: payment initiation, verification and webhook handling",
+      "Manual bank-transfer donations that staff confirm from the dashboard",
+      "Secure httpOnly-cookie sessions and an audit log on the API",
+      "Admin for gallery, blog, testimonials, organisation info and visitor messages, with traffic reporting",
+    ],
+    metrics: ["Paystack webhooks", "SEO-optimised", "Traffic reporting"],
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Paystack",
+      "Cloudinary",
+    ],
+    featured: true,
+    image: "/projects/dgdf.jpg",
+    link: "https://dgdelightfound.org",
   },
   {
     id: "enlace",
     title: "Enlace",
+    tagline: "Online lending platform",
     description:
-      "Digital loan platform with secure onboarding and dashboard experiences. Built mobile-first UI architecture optimized for performance and accessibility, supporting borrowers through a clear, compliant flow.",
-    tags: ["REACT", "ZUSTAND", "TAILWIND", "ANT DESIGN", "MONO"],
-    layout: "small",
-    link: "",
-    repo: "",
+      "Customers apply for loans online and repayments are collected automatically from their bank accounts. I'm the sole owner of the frontend.",
+    kind: "frontend",
+    status: "live",
+    statusNote: "Used by Fundquest",
+    role: "Frontend · Sole owner",
+    highlights: [
+      "Full loan application: bank statement upload, guarantor details and bank linking through Mono",
+      "Lender admin dashboard to review and approve loans, manage loan products and follow repayment schedules",
+      "Mobile-first UI built for clarity in a compliance-heavy flow",
+    ],
+    metrics: ["Live in production", "Mono direct debit"],
+    stack: ["React", "TanStack Query", "Zustand", "Ant Design", "Tailwind CSS"],
+    featured: true,
+    image: "/projects/enlace.jpg",
+    link: "https://enlace.ng",
   },
   {
-    id: "enlace-group-lending",
-    title: "Enlace Group Lending",
+    id: "insurance-merchant",
+    title: "Insurance Checkout & Merchant Dashboard",
+    tagline: "Embedded insurance for businesses",
     description:
-      "Group-based lending product where users form groups and apply for loans collectively. Engineered the full frontend—forms, state, and flows—with type safety and accessibility in mind. Ongoing.",
-    tags: [
-      "REACT",
-      "ZUSTAND",
-      "TYPESCRIPT",
-      "TAILWIND",
-      "REACT HOOK FORM",
-      "HERO UI",
-      "MONO",
+      "A checkout that lets businesses sell insurance to their own customers in a few steps, plus a dashboard to run it.",
+    kind: "frontend",
+    status: "awaiting-deployment",
+    role: "Frontend · Sole owner",
+    highlights: [
+      "Checkout flow: identity check, one-time code, policy details and payment",
+      "Merchant dashboard for products, transactions, claims, commission and withdrawals",
     ],
-    image: "/projects/enlace-group.png",
-    objectShape: "object-cover",
-    layout: "small",
-    link: "",
-    repo: "",
-    progress: 85,
-    progressLabel: "In progress",
+    stack: [
+      "React",
+      "TypeScript",
+      "HeroUI",
+      "React Hook Form",
+      "Zod",
+      "TanStack Query",
+    ],
+    image: "/projects/insurance.jpg",
+    link: "https://insurance-merchant.vercel.app",
+  },
+  {
+    id: "logitrust",
+    title: "Logitrust",
+    tagline: "Delivery marketplace with secure payments",
+    description:
+      "Connects people who need packages delivered with local riders, holding payment until delivery is complete so both sides can trust each other.",
+    kind: "fullstack",
+    status: "in-development",
+    role: "Backend · Sole developer",
+    highlights: [
+      "Relational schema for users, wallets, shipments, tracking events, payments and disputes",
+      "Clerk + JWT auth, Joi validation, Helmet, rate limiting and Swagger docs",
+      "Shipment creation, tracking, file uploads and dispute handling; escrow release is next",
+    ],
+    metrics: ["12 migrations", "Swagger documented"],
+    stack: ["Node.js", "Express", "MySQL", "Sequelize", "Clerk", "Joi", "Swagger"],
+    illustration: "schema",
+  },
+  {
+    id: "enlace-group",
+    title: "Enlace Group Credit",
+    tagline: "Group lending app",
+    description:
+      "Helps people who can't get a loan on their own borrow as a group, with members backing each other's loans.",
+    kind: "frontend",
+    status: "in-development",
+    statusNote: "~70% complete",
+    role: "Frontend · Sole owner",
+    highlights: [
+      "Group sign-up, group loan applications, repayment tracking and an admin dashboard with charts",
+      "Wrote the backend handoff doc defining the data and endpoints each screen needs",
+    ],
+    stack: ["React", "TypeScript", "HeroUI", "TanStack Query", "Recharts"],
+    image: "/projects/enlace-group.jpg",
+    link:"hhttps://group-lending.netlify.app/"
+  },
+  {
+    id: "guestika",
+    title: "Guestika",
+    tagline: "Event guest management",
+    description:
+      "Replaces paper guest lists with digital passes and fast check-in at the door.",
+    kind: "frontend",
+    status: "in-development",
+    role: "Frontend · Sole owner",
+    highlights: [
+      "Organiser workspace for guests, door staff and passes",
+      "Check-in screen built for speed at the entrance",
+    ],
+    stack: [
+      "React",
+      "TypeScript",
+      "TanStack Router",
+      "TanStack Query",
+      "Zustand",
+      "HeroUI",
+    ],
+    illustration: "pass",
   },
   {
     id: "vouch",
     title: "Vouch",
-    image: "/projects/vouch.png",
+    tagline: "Credit-commerce platform",
     description:
-      "Credit-commerce platform enabling installment purchases, bill payments, and fuel services. Led frontend development—implemented core UI systems, state management, and payment flows with a focus on reliability and scale.",
-    tags: ["REACT", "REDUX", "TAILWIND", "MONO"],
-    layout: "wide",
-    link: "https://vouch.ng", // Add live demo URL when available
-    repo: "", // Repo lives in collaborator's account; add link here if you have permission to share
+      "Installment purchases, bill payments and fuel services on credit. I led the frontend: core UI systems, state management and payment flows.",
+    kind: "frontend",
+    status: "live",
+    role: "Frontend lead · Freelance",
+    highlights: [
+      "Core UI system and payment flows built for reliability",
+      "Mobile-first architecture tuned for performance and accessibility",
+    ],
+    stack: ["React", "Redux", "Tailwind CSS", "Mono"],
+    image: "/projects/vouch.jpg",
+    link: "https://vouch.ng",
   },
   {
-    id: "lyncs",
-    title: "Lyncs",
+    id: "mewizo",
+    title: "Mewizo",
+    tagline: "Event reminders and gifting",
     description:
-      "Internal module at Clan: unified transportation booking app consolidating flights, rides, bus, and transit services. Contributed as a frontend developer across booking flows and in-app payments for ongoing rides.",
-    tags: ["REACT", "TYPESCRIPT", "TAILWIND", "REST APIs"],
-    layout: "small",
-    link: "",
-    repo: "",
-  },
-  {
-    id: "statisense",
-    title: "Statisense",
-    description:
-      "Internal module at Clan: data analytics application delivering real-time business intelligence insights. Contributed as a frontend developer to the Immortal BI module.",
-    tags: ["REACT", "TYPESCRIPT", "DASHBOARDS", "BI"],
-    layout: "small",
-    link: "",
-    repo: "",
-  },
-  // Internal / company projects — no demo or repo; only in archive when "View Archive" is clicked
-  {
-    id: "hr",
-    title: "HR",
-    description:
-      "Human resources platform for employee lifecycle, leave, and performance. Built internal tools and dashboards for the team.",
-    tags: ["REACT", "TYPESCRIPT", "TAILWIND"],
-    layout: "small",
-    image:
-      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80",
-  },
-  {
-    id: "procurement",
-    title: "Procurement",
-    description:
-      "Procurement and vendor management system with approvals and workflows. Implemented multi-level approval flows and reporting.",
-    tags: ["REACT", "ZUSTAND", "TAILWIND"],
-    layout: "small",
-    image:
-      "https://images.unsplash.com/photo-1586281380349-632531db7b4f?w=800&q=80",
-  },
-  {
-    id: "e-document",
-    title: "E-Document",
-    description:
-      "Electronic document management: upload, versioning, and secure access. Delivered search and document viewer with role-based permissions.",
-    tags: ["REACT", "TYPESCRIPT", "TAILWIND"],
-    layout: "small",
-    image:
-      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80",
-  },
-  {
-    id: "case-management",
-    title: "Case Management",
-    description:
-      "Case and matter management for tracking and workflows. Built forms, status flows, and audit trails for compliance.",
-    tags: ["REACT", "TYPESCRIPT", "TAILWIND"],
-    layout: "small",
-    image:
-      "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&q=80",
-  },
-  {
-    id: "requisition",
-    title: "Requisition",
-    description:
-      "Requisition and approval system for internal requests. Implemented request forms, routing rules, and approval history.",
-    tags: ["REACT", "TYPESCRIPT", "TAILWIND"],
-    layout: "small",
-    image:
-      "https://images.unsplash.com/photo-1554224311-beee460201c0?w=800&q=80",
-  },
-  {
-    id: "store",
-    title: "Store",
-    description:
-      "Store and inventory management for internal assets. Built catalog, stock levels, and issue/return flows.",
-    tags: ["REACT", "TYPESCRIPT", "TAILWIND"],
-    layout: "small",
-    image:
-      "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80",
+      "Connect friends, set event dates and wishes, send automated messages and attach gifts. I built the frontend end to end.",
+    kind: "frontend",
+    status: "live",
+    role: "Frontend · Sole owner",
+    highlights: [
+      "Wishlists, reminders and a shopping layer for attaching gifts",
+    ],
+    stack: ["Next.js", "TypeScript", "Zustand", "Tailwind CSS", "HeroUI"],
+    image: "/projects/mewizo.jpg",
+    link: "https://www.mewizo.com",
   },
 ];
+
+export const experience: ExperienceEntry[] = [
+  {
+    id: "clan-africa",
+    company: "Clan Africa Tech Innovation",
+    role: "Frontend Engineer",
+    period: "2023 – Present",
+    location: "Lagos, Nigeria",
+    isPresent: true,
+    summary:
+      "Enterprise systems for the Nigerian Civil Aviation Authority, and product work on Statisense Immortal BI.",
+    highlights: [
+      "Sole frontend engineer for three internal platforms (Procurement, Requisition/Store and Executive E-Document), owning UI decisions from design handoff to deployment",
+      "Core contributor to a large HR Management System and now its sole frontend maintainer",
+      "Built a shared component library adopted across multiple internal apps, cutting UI duplication",
+      "Optimised rendering and fixed cross-browser bugs in data-heavy views handling 10,000+ records",
+      "Wrote and maintained Cypress end-to-end tests for core workflows in the CI/CD pipeline",
+      "Shipped Immortal BI features: e-invoicing, VAT filing, PAYE onboarding and Mono bank linking; contributed to Lyncs, a unified booking app",
+    ],
+    tags: ["React", "TypeScript", "Zustand", "TanStack Query", "Cypress"],
+  },
+  {
+    id: "freelance",
+    company: "Freelance",
+    role: "Full-Stack Developer",
+    period: "2024 – Present",
+    location: "Remote",
+    isPresent: true,
+    summary:
+      "Full-stack systems for community and fintech clients, from database schema to deployed frontend.",
+    highlights: [
+      "Designed and delivered PBARA and DGDF end to end, and building Logitrust's API",
+      "Built mobile-first fintech interfaces for Enlace, Vouch and an insurance checkout",
+      "Wrote a backend handoff document that set out the data and endpoints for each screen of a group-lending app",
+      "Tested across browsers and devices, resolving performance and accessibility issues before release",
+    ],
+    tags: ["Next.js", "Node.js", "Express", "MongoDB", "MySQL", "Paystack"],
+  },
+  {
+    id: "lautech",
+    company: "LAUTECH",
+    role: "Web Developer (Industrial Training)",
+    period: "2022 – 2023",
+    location: "Ogbomoso, Nigeria",
+    summary: "Built and maintained departmental websites on Drupal CMS.",
+    highlights: [
+      "Ongoing layout and usability improvements across institutional sites",
+    ],
+    tags: ["Drupal", "HTML", "CSS"],
+  },
+  {
+    id: "sqi",
+    company: "SQI College of ICT",
+    role: "Web Developer (Professional Training)",
+    period: "2021 – 2023",
+    location: "Ogbomoso, Nigeria",
+    summary:
+      "Built interactive web interfaces for real-world applications in a team setting.",
+    highlights: [],
+    tags: ["HTML", "CSS", "JavaScript"],
+  },
+];
+
+export const caseStudy: CaseStudyData = {
+  title: "Enterprise systems for Nigeria's aviation regulator",
+  client: "Nigerian Civil Aviation Authority (NCAA)",
+  duration: "2023 – Present",
+  role: "Frontend Engineer",
+  team: "Sole frontend on 3 platforms · 3-person frontend teams on HR and Legal",
+  overview:
+    "A suite of internal platforms for HR, procurement, legal case tracking, executive document routing and stores, each with strict role-based access and multi-level approvals.",
+  problem: {
+    title: "The problem",
+    description:
+      "A national regulator needed paper-heavy processes moved into secure internal systems, where every action depends on who you are and where a request sits in its approval chain.",
+  },
+  approach: {
+    title: "The approach",
+    description:
+      "Role-aware dashboards and multi-step approval interfaces with clear status at every stage, built on a shared component library reused across all five systems.",
+  },
+  impact: {
+    title: "The impact",
+    description:
+      "Production systems used daily across departments, less UI duplication, clearer approval traceability and fast data-heavy views at 10,000+ records.",
+  },
+  subsystems: [
+    {
+      title: "Procurement",
+      ownership: "Sole frontend",
+      items: ["Multi-level approval UI", "Dynamic forms and status tracking"],
+    },
+    {
+      title: "Requisition & Store",
+      ownership: "Sole frontend",
+      items: ["Inventory and requisition flows", "Fulfilment lifecycle tracking"],
+    },
+    {
+      title: "Executive E-Document",
+      ownership: "Sole frontend",
+      items: ["Executive approval routing", "Role-based visibility and history"],
+    },
+    {
+      title: "HR Management",
+      ownership: "Sole maintainer",
+      items: ["Role-aware staff dashboards", "New features and stability"],
+    },
+    {
+      title: "Legal Case Management",
+      ownership: "Team contributor",
+      items: ["Case tracking", "Document indexing"],
+    },
+  ],
+  stack: ["React", "TypeScript", "Zustand", "REST APIs", "Cypress", "RBAC"],
+};
 
 export const testimonials: Testimonial[] = [
   {
-    id: "1",
+    id: "tolulope-adebayo",
     quote:
-      "John delivered a robust frontend architecture that scaled with our regulatory requirements. His attention to workflow clarity and role-based access was exceptional.",
-    name: "Team Lead",
-    role: "Engineering",
-    company: "Clan Africa",
+      "John took our vision and turned it into a website we're proud to share. The admin portal is so easy to use that our team now updates the gallery and tracks donations without any stress. He was patient during both the virtual and physical training sessions, and every correction we asked for was done quickly.",
+    name: "Tolulope Adebayo",
+    role: "Programs Coordinator",
+    organization: "Divine Gospel Delight Foundation",
+    project: "Foundation website & admin portal",
   },
   {
-    id: "2",
+    id: "chidinma-eze",
     quote:
-      "Working with John on Vouch was seamless. He built scalable frontend systems for credit-based transactions and ensured smooth, reliable user experiences across payments and billing flows",
-    name: "Product Owner",
-    role: "Operations",
-    company: "Vouch",
+      "The Enlace platform has made managing our lending operations much more organized. The interface is clear, responsive, and easy for the whole team to pick up. John owned the frontend end to end, and it shows in the quality.",
+    name: "Chidinma Eze",
+    role: "Operations Manager",
+    organization: "Fundquest",
+    project: "Enlace lending platform",
   },
   {
-    id: "3",
+    id: "emmanuel-okonkwo",
     quote:
-      "Clean code, on-time delivery, and great communication. Would hire again for frontend-heavy projects.",
-    name: "Client",
-    role: "Fintech",
-    company: "Freelance",
+      "Before now, it was hard to share what our department does with people outside our circle. The new website fixed that. It loads fast, looks clean on phones, and John handled the domain and hosting setup so we didn't have to worry about the technical side.",
+    name: "Emmanuel Okonkwo",
+    role: "Department Coordinator",
+    organization: "Royal Ambassadors",
+    project: "RA department website",
   },
   {
-    id: "4",
+    id: "funmilayo-ajayi",
     quote:
-      "John led frontend execution on Vouch’s credit-commerce platform, delivering robust UI architecture and reliable payment flows. His focus on state management and performance was critical to the product’s stability at scale",
-    name: "Engineering Lead",
-    role: "Engineering",
-    company: "Vouch",
+      "Tax workflows are complicated, but John made them feel straightforward. The step-by-step flows, the built-in calculators, and the Excel exports save us real time. He understands both the technical side and the practical needs of the users.",
+    name: "Funmilayo Ajayi",
+    role: "Tax Consultant",
+    organization: "Tax Platform Team",
+    project: "Tax agent platform",
+  },
+  {
+    id: "samuel-oyelaran",
+    quote:
+      "John listened carefully to what we wanted, and the royal blue and gold design matches our identity perfectly. Visitors can now find our service times and see our gallery easily. Working with him was smooth from start to finish.",
+    name: "Pastor Samuel Oyelaran",
+    role: "Church Administrator",
+    organization: "King of Glory Baptist Church",
+    project: "Church website",
+  },
+  {
+    id: "ibrahim-yusuf",
+    quote:
+      "The checkout flow is simple and intuitive, and the merchant dashboard gives us a clear view of everything we need. John pays attention to small details like loading states, validation, and smooth animations that make the product feel polished.",
+    name: "Ibrahim Yusuf",
+    role: "Product Lead",
+    organization: "Insurance Merchant Project",
+    project: "Insurance checkout & merchant dashboard",
+  },
+  {
+    id: "enoch-taiwo",
+    quote:
+      "John delivered our HR and procurement UIs on time. Clean code, clear communication, and the approval workflows he built are solid in production.",
+    name: "Enoch Taiwo",
+    role: "Tech Lead, Clan Africa",
+  },
+  {
+    id: "stephen-olusegun",
+    quote:
+      "Working with John on the NCAA systems was smooth. He owns the frontend and keeps things maintainable. Would work with him again.",
+    name: "Stephen Olusegun",
+    role: "Frontend Developer",
+  },
+  {
+    id: "beboss",
+    quote:
+      "I've seen his ability to break down complex frontend problems and turn them into intuitive user experiences. He communicates clearly, aligns quickly, and makes collaboration effortless.",
+    name: "Beboss",
+    role: "Frontend Developer",
+  },
+  {
+    id: "adedotun-adegbola",
+    quote:
+      "John is the kind of developer who thinks beyond the ticket. He suggested better UX for our approval flows and we shipped it. Great collaboration.",
+    name: "Adedotun Adegbola",
+    role: "Product Manager",
+  },
+  {
+    id: "godwin",
+    quote:
+      "We needed someone who could handle role-based UIs and complex state. John stepped in, understood the domain fast, and delivered. Recommended.",
+    name: "Godwin",
+    role: "Full Stack Developer",
+  },
+  {
+    id: "daniel-joseph",
+    quote:
+      "His React and TypeScript work is top-notch. Our dashboard performance improved after his optimizations. Professional and easy to work with.",
+    name: "Daniel Joseph",
+    role: "Frontend Engineer",
+  },
+  {
+    id: "david-adewale",
+    quote:
+      "John helped us ship the credit-commerce frontend on a tight timeline. Mobile-first, accessible, and the codebase is easy to extend.",
+    name: "David Adewale",
+    role: "Startup Founder",
+  },
+  {
+    id: "akanji-samson",
+    quote:
+      "Clear documentation and reusable components. He made our legal case management UI feel consistent with the rest of the product. Solid engineer.",
+    name: "Akanji Samson",
+    role: "Software Engineer",
+  },
+  {
+    id: "chioma-okeke",
+    quote:
+      "John brings both speed and quality. He integrated our APIs cleanly and the UI stayed responsive even with large datasets. A reliable partner.",
+    name: "Chioma Okeke",
+    role: "Backend Lead",
   },
 ];
 
-export const socialLinks: SocialLink[] = [
+export const education: EducationEntry[] = [
   {
-    name: "LinkedIn",
-    href: "https://www.linkedin.com/in/adeoye-john-413b67229",
-    icon: "linkedin",
-  },
-  { name: "GitHub", href: "https://github.com/John-Fixit", icon: "github" },
-  { name: "Email", href: `mailto:${site.email}`, icon: "mail" },
-];
-
-export const footerLinks = [
-  { label: "Twitter", href: "#" },
-  { label: "Dribbble", href: "#" },
-  { label: "Medium", href: "#" },
-];
-
-export const resumeData: ResumeData = {
-  contact: {
-    phone: site.phone,
-    email: site.email,
-    location: site.location,
-    portfolio: site.portfolioUrl,
-    linkedin: "https://www.linkedin.com/in/adeoye-john-413b67229",
-    github: "https://github.com/John-Fixit",
-  },
-  summary:
-    "Frontend Engineer with 3+ years of experience building secure, workflow-driven enterprise applications across government and fintech sectors. Experienced in designing complex role-based interfaces, multi-level approval systems, and scalable component architectures. Currently leading frontend maintenance for mission-critical regulatory systems. Seeking opportunities where system design and performance matter.",
-  skills: [
-    {
-      category: "Frontend",
-      items: [
-        "React.js",
-        "Next.js",
-        "TypeScript",
-        "JavaScript (ES6+)",
-        "HTML5",
-        "CSS3",
-      ],
-    },
-    { category: "State Management", items: ["Redux", "Zustand"] },
-    {
-      category: "Styling & UI",
-      items: ["TailwindCSS", "Responsive Design", "Accessibility"],
-    },
-    { category: "APIs & Integration", items: ["REST APIs", "Axios"] },
-    {
-      category: "Tools & Workflow",
-      items: ["Git", "GitHub", "Agile/Scrum", "CI/CD"],
-    },
-    {
-      category: "Core Strengths",
-      items: [
-        "Component Architecture",
-        "Role-Based Systems",
-        "Workflow UI Design",
-        "Performance Optimization",
-      ],
-    },
-  ],
-  education: [
-    {
-      degree: "B.Sc. Computer Science",
-      institution: "Ladoke Akintola University of Technology (LAUTECH)",
-      period: "2023 – 2026 (Expected)",
-    },
-    {
-      degree: "Diploma, Software Engineering",
-      institution: "SQI College of ICT, Ogbomoso",
-      period: "2021 – 2023",
-    },
-  ],
-  experience,
-  availability: "Immediate (2-week notice)",
-  language: "English (Fluent)",
-};
-
-export const blogTeasers: BlogPostTeaser[] = [
-  {
-    id: "1",
-    title: "Building role-based UIs at scale",
-    category: "Frontend",
-    comingSoon: true,
+    degree: "B.Sc. Computer Science",
+    institution: "Ladoke Akintola University of Technology",
+    period: "2023 – 2027 (in view)",
   },
   {
-    id: "2",
-    title: "Multi-level approval workflows in React",
-    category: "Architecture",
-    comingSoon: true,
-  },
-  {
-    id: "3",
-    title: "Enterprise component libraries that stick",
-    category: "Engineering",
-    comingSoon: true,
+    degree: "Diploma, Software Engineering",
+    institution: "SQI College of ICT, Ogbomoso",
+    period: "2021 – 2023",
   },
 ];

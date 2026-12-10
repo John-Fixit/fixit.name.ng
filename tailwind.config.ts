@@ -3,7 +3,6 @@ import type { Config } from "tailwindcss";
 const config: Config = {
   darkMode: "class",
   content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
@@ -23,50 +22,44 @@ const config: Config = {
         display: ["var(--font-syne)", "sans-serif"],
         body: ["var(--font-dm-sans)", "sans-serif"],
       },
-      borderRadius: {
-        DEFAULT: "0.25rem",
-        lg: "0.5rem",
-        xl: "0.75rem",
-        "2xl": "1rem",
-        "3xl": "1.5rem",
-        full: "9999px",
-      },
       keyframes: {
-        fadeUp: {
-          "0%": { opacity: "0", transform: "translateY(24px)" },
+        rise: {
+          "0%": { opacity: "0", transform: "translateY(0.6em)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
-        slideIn: {
-          "0%": { opacity: "0", transform: "translateX(-16px)" },
-          "100%": { opacity: "1", transform: "translateX(0)" },
+        fade: {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
         },
-        "glow-pulse": {
-          "0%, 100%": { boxShadow: "0 0 20px rgba(108, 99, 255, 0.3)" },
-          "50%": { boxShadow: "0 0 40px rgba(108, 99, 255, 0.5)" },
+        float: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-10px)" },
+        },
+        drift: {
+          "0%, 100%": { transform: "translate3d(0, 0, 0) scale(1)" },
+          "50%": { transform: "translate3d(4%, -3%, 0) scale(1.08)" },
         },
         marquee: {
           "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-100%)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
+        "marquee-reverse": {
+          "0%": { transform: "translateX(-50%)" },
+          "100%": { transform: "translateX(0)" },
         },
       },
       animation: {
-        fadeUp: "fadeUp 0.6s ease-out forwards",
-        slideIn: "slideIn 0.5s ease-out forwards",
-        "glow-pulse": "glow-pulse 2s ease-in-out infinite",
-        marquee: "marquee 30s linear infinite",
-      },
-      backgroundImage: {
-        "grid-pattern":
-          "radial-gradient(circle at 2px 2px, rgba(108, 99, 255, 0.05) 1px, transparent 0)",
-        "grid-pattern-light":
-          "radial-gradient(circle at 2px 2px, rgba(108, 99, 255, 0.08) 1px, transparent 0)",
-      },
-      backgroundSize: {
-        grid: "40px 40px",
+        rise: "rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both",
+        fade: "fade 1s ease-out both",
+        float: "float 7s ease-in-out infinite",
+        drift: "drift 22s ease-in-out infinite",
+        marquee: "marquee 40s linear infinite",
+        "marquee-reverse": "marquee-reverse 48s linear infinite",
       },
       boxShadow: {
         "accent-glow": "0 0 30px rgba(108, 99, 255, 0.4)",
-        "accent-glow-lg": "0 0 40px rgba(108, 99, 255, 0.5)",
+        card: "0 1px 0 0 rgba(255,255,255,0.04) inset, 0 20px 50px -20px rgba(0,0,0,0.5)",
+        "card-light": "0 1px 2px rgba(15,23,42,0.04), 0 18px 40px -24px rgba(15,23,42,0.18)",
       },
     },
   },
