@@ -3,6 +3,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { CvButton } from "@/components/ui/CvButton";
 import { ArrowRightIcon, MapPinIcon } from "@/components/ui/Icons";
 import { HeroVisual } from "@/components/sections/HeroVisual";
+import { HeroBackdrop } from "@/components/sections/HeroBackdrop";
 
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as React.CSSProperties;
 
@@ -14,6 +15,7 @@ export function Hero() {
     >
       {/* Background */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <HeroBackdrop />
         <div className="grid-pattern absolute inset-0" />
         <div className="absolute -left-40 -top-40 size-[36rem] animate-drift rounded-full bg-accent/20 blur-[120px] dark:bg-accent/25" />
         <div className="absolute -right-40 top-1/3 size-[28rem] animate-drift rounded-full bg-highlight/10 blur-[120px] [animation-delay:-8s]" />

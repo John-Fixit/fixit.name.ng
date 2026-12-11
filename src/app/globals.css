@@ -61,6 +61,20 @@
   mask-image: radial-gradient(ellipse at top, #000 20%, transparent 70%);
 }
 
+/* Hero backdrop: tilted wall of work */
+.hero-wall {
+  transform: translate(-50%, -50%) perspective(1800px) rotateX(18deg) rotateZ(-12deg);
+}
+
+/* Soft clearing behind the headline so it never fights the wall */
+.hero-wall-focus {
+  background: radial-gradient(ellipse at 25% 40%, rgb(245 245 248 / 0.7), transparent 65%);
+}
+
+.dark .hero-wall-focus {
+  background: radial-gradient(ellipse at 25% 40%, rgb(10 10 15 / 0.7), transparent 65%);
+}
+
 .marquee-track:hover {
   animation-play-state: paused;
 }
