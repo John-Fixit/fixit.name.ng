@@ -47,6 +47,14 @@ const config: Config = {
           "0%": { transform: "translateX(-50%)" },
           "100%": { transform: "translateX(0)" },
         },
+        "wall-up": {
+          "0%": { transform: "translate3d(0, 0, 0)" },
+          "100%": { transform: "translate3d(0, -50%, 0)" },
+        },
+        "wall-down": {
+          "0%": { transform: "translate3d(0, -50%, 0)" },
+          "100%": { transform: "translate3d(0, 0, 0)" },
+        },
       },
       animation: {
         rise: "rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both",
@@ -55,6 +63,8 @@ const config: Config = {
         drift: "drift 22s ease-in-out infinite",
         marquee: "marquee 40s linear infinite",
         "marquee-reverse": "marquee-reverse 48s linear infinite",
+        "wall-up": "wall-up 80s linear infinite",
+        "wall-down": "wall-down 80s linear infinite",
       },
       boxShadow: {
         "accent-glow": "0 0 30px rgba(108, 99, 255, 0.4)",
