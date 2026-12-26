@@ -34,51 +34,6 @@ function SchemaIllustration() {
   );
 }
 
-/** Digital event pass for the guest-management app. */
-function PassIllustration() {
-  return (
-    <div className="flex items-center justify-center gap-4 p-6">
-      <div className="w-40 rotate-[-4deg] rounded-2xl bg-gradient-to-br from-accent to-[#4b43d8] p-4 text-white shadow-xl shadow-accent/30">
-        <p className="text-[9px] font-bold uppercase tracking-[0.2em] opacity-70">
-          Guest pass
-        </p>
-        <p className="mt-1 font-display text-sm font-bold">Annual Gala</p>
-        <div
-          aria-hidden
-          className="mt-3 grid aspect-square w-16 grid-cols-5 gap-0.5 rounded-md bg-white p-1.5"
-        >
-          {Array.from({ length: 25 }, (_, i) => (
-            <span
-              key={i}
-              className={(i * 7) % 3 === 0 || i % 4 === 0 ? "bg-slate-900" : ""}
-            />
-          ))}
-        </div>
-        <p className="mt-3 text-[10px] opacity-80">Table 12 · VIP</p>
-      </div>
-      <div className="w-36 rotate-[3deg] rounded-2xl border border-slate-900/10 bg-white p-3 shadow-lg dark:border-white/10 dark:bg-[#16161f]">
-        <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-slate-400 dark:text-text-muted">
-          Door check-in
-        </p>
-        {["Checked in", "Checked in", "Expected"].map((state, i) => (
-          <div key={i} className="mt-2 flex items-center justify-between text-[10px]">
-            <span className="h-1.5 w-12 rounded-full bg-slate-200 dark:bg-white/10" />
-            <span
-              className={
-                state === "Expected"
-                  ? "text-slate-400 dark:text-text-muted"
-                  : "font-semibold text-emerald-500"
-              }
-            >
-              {state}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export function ProjectIllustration({ type }: { type: IllustrationType }) {
   return (
     <div
@@ -87,7 +42,7 @@ export function ProjectIllustration({ type }: { type: IllustrationType }) {
     >
       <div className="grid-pattern absolute inset-0 opacity-70" />
       <div className="relative w-full">
-        {type === "schema" ? <SchemaIllustration /> : <PassIllustration />}
+        {type === "schema" && <SchemaIllustration />}
       </div>
     </div>
   );

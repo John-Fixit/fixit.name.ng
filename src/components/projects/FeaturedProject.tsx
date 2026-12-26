@@ -48,7 +48,7 @@ export function FeaturedProject({
           aria-hidden
           className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-accent/10 opacity-0 blur-3xl transition-opacity duration-700 group-hover:opacity-100"
         />
-        <BrowserFrame domain={hostname(project.link)}>
+        <BrowserFrame domain={hostname(project.link ?? project.repo)}>
           {project.image ? (
             <div className="relative aspect-[16/10] overflow-hidden">
               <Image

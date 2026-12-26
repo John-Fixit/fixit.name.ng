@@ -30,7 +30,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/adeoye-john-413b67229",
   github: "https://github.com/John-Fixit",
   summary:
-    "Full-stack developer with 3+ years building fast, accessible React and Next.js products for fintech, nonprofit and enterprise teams, backed by Node.js and Express APIs on MongoDB and MySQL. I ship complete, live systems (authentication, role-based access, payments, file uploads and admin tools) and I own frontends that teams rely on every day.",
+    "Full-stack developer with 3+ years building production systems in React, Next.js and Node.js. Sole frontend engineer on three internal platforms for the Nigerian Civil Aviation Authority, builder of two live full-stack platforms (PBARA and DGDF), and frontend owner of Enlace, the lending platform Fundquest runs on, and Guestika, used to run an event with 800+ guests.",
   targetRoles: [
     "Frontend Engineer",
     "Backend Engineer (Node.js)",
@@ -59,7 +59,7 @@ export const cv: CvFile = {
     "Enterprise frontends, the APIs and databases behind them, and the products I've shipped end to end.",
   href: "/cv/John-Adeoye-CV-FullStack.pdf",
   fileName: "John-Adeoye-CV.pdf",
-  pages: 4,
+  pages: 2,
   updated: "December 2026",
 };
 
@@ -178,6 +178,35 @@ export const projects: Project[] = [
     link: "https://www.useimmortal.com",
   },
   {
+    id: "guestika",
+    title: "Guestika",
+    tagline: "Event guest management and check-in",
+    description:
+      "Replaces paper guest lists with digital invitations, QR passes and fast check-in at the door. It has already been used to run an event with over 800 guests.",
+    kind: "frontend",
+    status: "live",
+    statusNote: "Used at an 800+ guest event",
+    role: "Frontend · Sole owner",
+    highlights: [
+      "Usher check-in terminal that keeps working offline and sends check-ins when the connection returns",
+      "Organiser workspace for events, guests, RSVP users and ushers, with public registration links",
+      "Digital invitations and passes with a QR code for each guest",
+    ],
+    metrics: ["800+ guests at one event", "Offline check-in", "QR passes"],
+    stack: [
+      "React",
+      "TypeScript",
+      "TanStack Router",
+      "TanStack Query",
+      "Zustand",
+      "HeroUI",
+      "Tailwind CSS",
+    ],
+    featured: true,
+    image: "/projects/guestika.jpg",
+    link: "https://guestika.com",
+  },
+  {
     id: "pbara",
     title: "PBARA",
     tagline: "Church association management platform",
@@ -257,6 +286,35 @@ export const projects: Project[] = [
     link: "https://enlace.ng",
   },
   {
+    id: "obs-remote",
+    title: "OBS Remote Control",
+    tagline: "Run your OBS stream from your phone",
+    description:
+      "A mobile web app for churches, streamers and small media teams. It lets them monitor and control OBS Studio from a phone on the same Wi-Fi, without standing at the streaming laptop.",
+    kind: "frontend",
+    status: "in-development",
+    statusNote: "Core features working",
+    role: "Creator · Sole developer",
+    highlights: [
+      "Switch scenes with near-live Preview and Live thumbnails, including OBS Studio Mode transitions",
+      "Mute microphones, show or hide sources, and start or stop the stream and recording, with a confirmation before risky live changes",
+      "Reconnects by itself when the Wi-Fi drops, and stays in sync with changes made on the laptop",
+    ],
+    metrics: ["Real-time WebSocket", "Installable PWA", "No server needed"],
+    stack: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "obs-websocket",
+      "PWA",
+    ],
+    featured: true,
+    image: "/projects/obs-remote.jpg",
+    link: "https://obs-remote-weld.vercel.app",
+    repo: "https://github.com/John-Fixit/obs-remote-control",
+  },
+  {
     id: "insurance-merchant",
     title: "Insurance Checkout & Merchant Dashboard",
     tagline: "Embedded insurance for businesses",
@@ -283,19 +341,31 @@ export const projects: Project[] = [
   {
     id: "logitrust",
     title: "Logitrust",
-    tagline: "Delivery marketplace with secure payments",
+    tagline: "Delivery marketplace with escrow",
     description:
-      "Connects people who need packages delivered with local riders, holding payment until delivery is complete so both sides can trust each other.",
+      "Connects people who need packages delivered with local riders. Funds are held in escrow until the sender confirms delivery. I'm building the whole product, from the database and API to the sender, rider and admin apps.",
     kind: "fullstack",
     status: "in-development",
-    role: "Backend · Sole developer",
+    role: "Full-stack · Sole developer",
     highlights: [
-      "Relational schema for users, wallets, shipments, tracking events, payments and disputes",
+      "Escrow wallet that holds, releases and refunds funds inside locked database transactions",
+      "Three role-based workspaces: senders create and track shipments, riders accept jobs and see earnings, admins verify riders and resolve disputes",
       "Clerk + JWT auth, Joi validation, Helmet, rate limiting and Swagger docs",
-      "Shipment creation, tracking, file uploads and dispute handling; escrow release is next",
     ],
-    metrics: ["12 migrations", "Swagger documented"],
-    stack: ["Node.js", "Express", "MySQL", "Sequelize", "Clerk", "Joi", "Swagger"],
+    metrics: ["Escrow wallet", "Sender · Rider · Admin"],
+    stack: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "MySQL",
+      "Sequelize",
+      "TanStack Query",
+      "Zustand",
+      "HeroUI",
+      "Clerk",
+    ],
+    repo: "https://github.com/John-Fixit/logitrust-be",
     illustration: "schema",
   },
   {
@@ -314,30 +384,7 @@ export const projects: Project[] = [
     ],
     stack: ["React", "TypeScript", "HeroUI", "TanStack Query", "Recharts"],
     image: "/projects/enlace-group.jpg",
-    link:"hhttps://group-lending.netlify.app/"
-  },
-  {
-    id: "guestika",
-    title: "Guestika",
-    tagline: "Event guest management",
-    description:
-      "Replaces paper guest lists with digital passes and fast check-in at the door.",
-    kind: "frontend",
-    status: "in-development",
-    role: "Frontend · Sole owner",
-    highlights: [
-      "Organiser workspace for guests, door staff and passes",
-      "Check-in screen built for speed at the entrance",
-    ],
-    stack: [
-      "React",
-      "TypeScript",
-      "TanStack Router",
-      "TanStack Query",
-      "Zustand",
-      "HeroUI",
-    ],
-    illustration: "pass",
+    link: "https://group-lending.netlify.app",
   },
   {
     id: "vouch",
@@ -404,7 +451,7 @@ export const experience: ExperienceEntry[] = [
     summary:
       "Full-stack systems for community and fintech clients, from database schema to deployed frontend.",
     highlights: [
-      "Designed and delivered PBARA and DGDF end to end, and building Logitrust's API",
+      "Designed and delivered PBARA and DGDF end to end, and building Logitrust, a delivery marketplace",
       "Built mobile-first fintech interfaces for Enlace, Vouch and an insurance checkout",
       "Wrote a backend handoff document that set out the data and endpoints for each screen of a group-lending app",
       "Tested across browsers and devices, resolving performance and accessibility issues before release",
