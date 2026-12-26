@@ -50,8 +50,8 @@ export type ProjectKind = "fullstack" | "frontend";
 
 export type ProjectStatus = "live" | "in-development" | "awaiting-deployment";
 
-/** Bespoke illustrations for projects that don't have a public screenshot yet. */
-export type ProjectIllustration = "schema" | "pass";
+/** Bespoke illustration for projects that don't have a public screenshot yet. */
+export type ProjectIllustration = "schema";
 
 export interface Project {
   id: string;

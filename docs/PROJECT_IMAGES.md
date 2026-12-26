@@ -1,6 +1,6 @@
 # Project screenshots
 
-Projects live in `src/data/site.ts` (`projects`). Each one can show either a screenshot (`image`) or a built-in illustration (`illustration: "schema" | "pass"`) when there is nothing public to show.
+Projects live in `src/data/site.ts` (`projects`). Each one can show either a screenshot (`image`) or a built-in illustration (`illustration: "schema"`) when there is nothing public to show.
 
 ## Adding a screenshot
 
